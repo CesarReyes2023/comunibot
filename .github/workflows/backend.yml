@@ -1,0 +1,37 @@
+name: Backend
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: comunibot_tests
+          POSTGRES_USER: comunibot
+          POSTGRES_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}-ephemeral
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U comunibot -d comunibot_tests"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      COMUNIBOT_TEST_DATABASE: Host=localhost;Port=5432;Database=comunibot_tests;Username=comunibot;Password=${{ github.run_id }}-${{ github.run_attempt }}-ephemeral
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Build and test with PostgreSQL
+        shell: pwsh
+        run: ./backend/scripts/Test-Backend.ps1

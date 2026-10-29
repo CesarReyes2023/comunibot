@@ -1,0 +1,64 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{33B6F9FB-8507-4302-93EC-469A74271294}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Comunibot.Api", "src\Comunibot.Api\Comunibot.Api.csproj", "{C0D4CBB9-6646-437B-B595-C27D7CDCF03F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Comunibot.Domain", "src\Comunibot.Domain\Comunibot.Domain.csproj", "{6BBDE719-00B6-41AC-BC68-2C6E9993E104}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Comunibot.Application", "src\Comunibot.Application\Comunibot.Application.csproj", "{2F52D1A3-1ACD-49C5-87F5-B7B71CBF7674}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Comunibot.Infrastructure", "src\Comunibot.Infrastructure\Comunibot.Infrastructure.csproj", "{606C5AB5-AC07-4A7C-BB75-E6E9CB9505B0}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0E95F1FC-6914-4B6C-8148-7D1B46462020}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Comunibot.Tests", "tests\Comunibot.Tests\Comunibot.Tests.csproj", "{DBB3D299-58F0-40B3-95E7-AE2F670FE755}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Comunibot.WhatsApp", "src\Comunibot.WhatsApp\Comunibot.WhatsApp.csproj", "{2F0C3A1F-9FEC-4AB5-8734-85EA2A58E8D5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C0D4CBB9-6646-437B-B595-C27D7CDCF03F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C0D4CBB9-6646-437B-B595-C27D7CDCF03F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C0D4CBB9-6646-437B-B595-C27D7CDCF03F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C0D4CBB9-6646-437B-B595-C27D7CDCF03F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6BBDE719-00B6-41AC-BC68-2C6E9993E104}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6BBDE719-00B6-41AC-BC68-2C6E9993E104}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6BBDE719-00B6-41AC-BC68-2C6E9993E104}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6BBDE719-00B6-41AC-BC68-2C6E9993E104}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2F52D1A3-1ACD-49C5-87F5-B7B71CBF7674}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2F52D1A3-1ACD-49C5-87F5-B7B71CBF7674}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2F52D1A3-1ACD-49C5-87F5-B7B71CBF7674}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2F52D1A3-1ACD-49C5-87F5-B7B71CBF7674}.Release|Any CPU.Build.0 = Release|Any CPU
+		{606C5AB5-AC07-4A7C-BB75-E6E9CB9505B0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{606C5AB5-AC07-4A7C-BB75-E6E9CB9505B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{606C5AB5-AC07-4A7C-BB75-E6E9CB9505B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{606C5AB5-AC07-4A7C-BB75-E6E9CB9505B0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DBB3D299-58F0-40B3-95E7-AE2F670FE755}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DBB3D299-58F0-40B3-95E7-AE2F670FE755}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DBB3D299-58F0-40B3-95E7-AE2F670FE755}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DBB3D299-58F0-40B3-95E7-AE2F670FE755}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2F0C3A1F-9FEC-4AB5-8734-85EA2A58E8D5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2F0C3A1F-9FEC-4AB5-8734-85EA2A58E8D5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2F0C3A1F-9FEC-4AB5-8734-85EA2A58E8D5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2F0C3A1F-9FEC-4AB5-8734-85EA2A58E8D5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{C0D4CBB9-6646-437B-B595-C27D7CDCF03F} = {33B6F9FB-8507-4302-93EC-469A74271294}
+		{6BBDE719-00B6-41AC-BC68-2C6E9993E104} = {33B6F9FB-8507-4302-93EC-469A74271294}
+		{2F52D1A3-1ACD-49C5-87F5-B7B71CBF7674} = {33B6F9FB-8507-4302-93EC-469A74271294}
+		{606C5AB5-AC07-4A7C-BB75-E6E9CB9505B0} = {33B6F9FB-8507-4302-93EC-469A74271294}
+		{DBB3D299-58F0-40B3-95E7-AE2F670FE755} = {0E95F1FC-6914-4B6C-8148-7D1B46462020}
+		{2F0C3A1F-9FEC-4AB5-8734-85EA2A58E8D5} = {33B6F9FB-8507-4302-93EC-469A74271294}
+	EndGlobalSection
+EndGlobal

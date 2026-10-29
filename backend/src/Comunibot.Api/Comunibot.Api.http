@@ -1,0 +1,51 @@
+@Comunibot.Api_HostAddress = http://localhost:5105
+@operatorToken = {{$processEnv COMUNIBOT_OPERATOR_TOKEN}}
+
+GET {{Comunibot.Api_HostAddress}}/api/health
+
+### Iniciar conversacion
+POST {{Comunibot.Api_HostAddress}}/chat
+Authorization: Bearer {{operatorToken}}
+Content-Type: application/json
+
+{
+  "message": "No recogieron la basura en Queens"
+}
+
+### Sustituir por el conversationId recibido
+@conversationId = 00000000-0000-0000-0000-000000000000
+POST {{Comunibot.Api_HostAddress}}/chat
+Authorization: Bearer {{operatorToken}}
+Content-Type: application/json
+
+{
+  "message": "Era reciclaje, ayer en Astoria",
+  "conversationId": "{{conversationId}}"
+}
+
+### Historial local
+GET {{Comunibot.Api_HostAddress}}/api/conversations/{{conversationId}}
+Authorization: Bearer {{operatorToken}}
+
+### Preparar acuse fijo para una entrada WhatsApp procesada (Development)
+@inboxId = 00000000-0000-0000-0000-000000000000
+POST {{Comunibot.Api_HostAddress}}/api/whatsapp/outbox/
+Authorization: Bearer {{operatorToken}}
+Content-Type: application/json
+
+{
+  "inboxId": "{{inboxId}}"
+}
+
+### Sustituir por el id de la outbox recibido
+@outboxId = 00000000-0000-0000-0000-000000000000
+GET {{Comunibot.Api_HostAddress}}/api/whatsapp/outbox/{{outboxId}}
+Authorization: Bearer {{operatorToken}}
+
+### Aprobar acuse (no envia a Meta en este incremento)
+POST {{Comunibot.Api_HostAddress}}/api/whatsapp/outbox/{{outboxId}}/approve
+Authorization: Bearer {{operatorToken}}
+
+### Cancelacion definitiva
+POST {{Comunibot.Api_HostAddress}}/api/whatsapp/outbox/{{outboxId}}/cancel
+Authorization: Bearer {{operatorToken}}

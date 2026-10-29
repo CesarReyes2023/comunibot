@@ -1,0 +1,12 @@
+﻿**/bin/
+**/obj/
+.vs/
+.env
+.env.*
+!.env.example
+*.user
+TestResults/
+**/node_modules/
+**/dist/
+.npm-cache/
+.local/

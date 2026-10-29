@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Comunibot.Application\Comunibot.Application.csproj" />
+    <PackageReference Include="Npgsql" Version="8.0.4" />
+    <EmbeddedResource Include="Persistence\001_conversations.sql" />
+    <EmbeddedResource Include="Persistence\002_audit.sql" />
+    <EmbeddedResource Include="Persistence\003_whatsapp_inbox.sql" />
+    <EmbeddedResource Include="Persistence\004_whatsapp_processing.sql" />
+    <EmbeddedResource Include="Persistence\005_whatsapp_outbox.sql" />
+  </ItemGroup>
+</Project>
