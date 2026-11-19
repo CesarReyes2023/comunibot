@@ -9,7 +9,7 @@ public sealed record ChatMessage
     public ChatMessage(string? content)
     {
         if (string.IsNullOrWhiteSpace(content) || content.Length > MaxLength)
-            throw new ArgumentException($"El mensaje debe contener entre 1 y {MaxLength} caracteres.", nameof(content));
+            throw new ArgumentException($"The message must contain between 1 and {MaxLength} characters.", nameof(content));
 
         Content = content.Trim();
     }

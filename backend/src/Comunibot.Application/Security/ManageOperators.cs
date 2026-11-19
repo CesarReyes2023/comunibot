@@ -21,6 +21,6 @@ public sealed class ManageOperators(IOperatorDirectory store, ICurrentOperator a
     private void Validate(string subject, string issuer)
     {
         if (!actor.IsAdministrator) throw new UnauthorizedAccessException();
-        if (!IsValidIdentity(subject, issuer)) throw new ArgumentException("Identidad inválida.");
+        if (!IsValidIdentity(subject, issuer)) throw new ArgumentException("Invalid identity.");
     }
 }

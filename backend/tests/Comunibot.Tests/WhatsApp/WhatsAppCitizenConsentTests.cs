@@ -9,13 +9,13 @@ namespace Comunibot.Tests.WhatsApp;
 public sealed class WhatsAppCitizenConsentTests
 {
     [Theory]
-    [InlineData(null, "acepto datos", null)]
+    [InlineData(null, "accept data", null)]
     [InlineData("offered", " ACEPTO DATOS ", "accepted")]
     [InlineData("offered", "sí", null)]
-    [InlineData("accepted", "revoco datos", "revoked")]
-    [InlineData("accepted", "rechazo datos", "declined")]
-    [InlineData("revoked", "acepto datos", null)]
-    [InlineData("revoked", "privacidad", "offered")]
+    [InlineData("accepted", "revoke data", "revoked")]
+    [InlineData("accepted", "decline data", "declined")]
+    [InlineData("revoked", "accept data", null)]
+    [InlineData("revoked", "privacy", "offered")]
     public void RequiresExactDecisionAfterNotice(string? state, string message, string? expected)
         => Assert.Equal(expected, CitizenConsent.Decide(state, message));
 
@@ -41,24 +41,24 @@ public sealed class WhatsAppCitizenConsentTests
                 await inbox.StoreAsync([incoming],default);
                 Assert.False(await processor.ExecuteAsync(default));
             }
-            await Send("acepto datos"); // Cannot accept a notice not yet offered.
+            await Send("accept data"); // Cannot accept a notice not yet offered.
             Assert.Equal("offered",await Scalar(source,"SELECT state FROM citizen_consent_events ORDER BY id DESC LIMIT 1"));
             await Send("private-test-input");
             Assert.Equal(0L,await Scalar(source,"SELECT count(*) FROM collection_intakes"));
             Assert.Equal(0L,await Scalar(source,"SELECT count(*) FROM messages WHERE content='private-test-input'"));
-            await Send("acepto datos");
+            await Send("accept data");
             Assert.Equal("accepted",await Scalar(source,"SELECT state FROM citizen_consent_events ORDER BY id DESC LIMIT 1"));
             await Send("basura");
             Assert.Equal(1L,await Scalar(source,"SELECT count(*) FROM collection_intakes"));
             var before = await Scalar(source,"SELECT state::text FROM collection_intakes");
-            await Send("revoco datos");
+            await Send("revoke data");
             await Send("Queens");
             Assert.Equal(before,await Scalar(source,"SELECT state::text FROM collection_intakes"));
-            await Send("acepto datos","other-sender");
-            await Send("acepto datos","sender","other-phone");
+            await Send("accept data","other-sender");
+            await Send("accept data","sender","other-phone");
             Assert.Equal(1L,await Scalar(source,"SELECT count(*) FROM citizen_consent_events WHERE state='accepted'"));
-            await Send("privacidad");
-            await inbox.StoreAsync([new("phone","rollback-consent","sender",DateTime.UtcNow,"text","acepto datos")],default);
+            await Send("privacy");
+            await inbox.StoreAsync([new("phone","rollback-consent","sender",DateTime.UtcNow,"text","accept data")],default);
             await Execute(source,"ALTER TABLE whatsapp_processing_events ADD CONSTRAINT reject_consent_commit CHECK(false) NOT VALID");
             await Assert.ThrowsAsync<PostgresException>(()=>processor.ExecuteAsync(default));
             Assert.Equal(1L,await Scalar(source,"SELECT count(*) FROM citizen_consent_events WHERE state='accepted'"));
@@ -66,7 +66,7 @@ public sealed class WhatsAppCitizenConsentTests
             await Execute(source,"ALTER TABLE whatsapp_processing_events DROP CONSTRAINT reject_consent_commit");
             Assert.True(await processor.ExecuteAsync(default));
             Assert.Equal(2L,await Scalar(source,"SELECT count(*) FROM citizen_consent_events WHERE state='accepted'"));
-            await Send("rechazo datos");
+            await Send("decline data");
             await Send("Queens");
             Assert.Equal(before,await Scalar(source,"SELECT state::text FROM collection_intakes"));
             Assert.Equal(0L,await Scalar(source,"SELECT count(*) FROM whatsapp_outbox"));

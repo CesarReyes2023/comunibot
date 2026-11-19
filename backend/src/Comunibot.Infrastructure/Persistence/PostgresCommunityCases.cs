@@ -50,7 +50,7 @@ public sealed class PostgresCommunityCases(NpgsqlDataSource source, ICurrentOper
 
     public async Task<CaseResult> UpdateAsync(Guid conversationId, CaseUpdate input, CancellationToken ct)
     {
-        if (!input.IsValid()) throw new ArgumentException("Cambio de caso inválido.");
+        if (!input.IsValid()) throw new ArgumentException("Invalid case update.");
         await using var connection = await source.OpenConnectionAsync(ct);
         await using var transaction = await connection.BeginTransactionAsync(ct);
         if (!await ConversationAuthorization.LockAndAuthorizeAsync(connection, transaction, actor, conversationId, ct)) return new(CaseResultKind.NotFound);
@@ -77,7 +77,7 @@ public sealed class PostgresCommunityCases(NpgsqlDataSource source, ICurrentOper
 
     public async Task<IReadOnlyList<CaseQueueEntry>> ListAsync(Guid? after, int limit, bool dueOnly, CancellationToken ct)
     {
-        if (after == Guid.Empty || limit is < 1 or > 100) throw new ArgumentException("Paginación inválida.");
+        if (after == Guid.Empty || limit is < 1 or > 100) throw new ArgumentException("Invalid pagination.");
         await using var connection = await source.OpenConnectionAsync(ct);
         await using var transaction = await connection.BeginTransactionAsync(ct);
         if (!await OperatorRegistration.LockActorAsync(connection, transaction, actor, ct)) return [];
@@ -107,7 +107,7 @@ public sealed class PostgresCommunityCases(NpgsqlDataSource source, ICurrentOper
 
     public async Task<IReadOnlyList<CaseEvent>?> HistoryAsync(Guid conversationId, long after, int limit, CancellationToken ct)
     {
-        if (after < 0 || limit is < 1 or > 100) throw new ArgumentException("Paginación inválida.");
+        if (after < 0 || limit is < 1 or > 100) throw new ArgumentException("Invalid pagination.");
         await using var connection = await source.OpenConnectionAsync(ct);
         await using var transaction = await connection.BeginTransactionAsync(ct);
         if (!await ConversationAuthorization.LockAndAuthorizeAsync(connection, transaction, actor, conversationId, ct)) return null;

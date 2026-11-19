@@ -126,3 +126,13 @@ En el equipo preparado, **Abrir-Comunibot.cmd** inicia y abre el entorno complet
 ## Bandeja de conversaciones (14 de noviembre)
 
 GET /api/conversations incorpora metadatos paginados, permisos por asignación exacta y auditoría transaccional. El panel abre historiales desde la bandeja. No requiere migración nueva. Ver [contrato y límites](bandeja-conversaciones.md).
+
+## Idioma principal — 19/11/2026
+
+La interfaz web utiliza inglés, incluido lang=en, navegación, acceso, ayudas, errores y fechas en en-US. Los mensajes ciudadanos, respuestas del backend y fuentes conservan su contenido original. Las sugerencias del chat tienen etiquetas en inglés y envían los comandos españoles que admite el piloto actual; la interfaz indica esta limitación. No se declara soporte de conversación bilingüe ni se modifica conocimiento aprobado.
+
+Validación de este cambio: compilación TypeScript/Vite correcta y 18 pruebas de interfaz con HTTP simulado aprobadas, incluyendo navegación, errores, historial, roles y pantalla móvil. Se actualizaron los selectores de integración real; esos recorridos no se ejecutaron en este cambio de idioma. No se realizó un despliegue remoto.
+
+## Inglés en toda la experiencia — ampliación del 19/11/2026
+
+El backend y las sugerencias del panel ya utilizan inglés. Se reemplaza la limitación anterior del chat en español: usar topics, garbage/recycling, confirm, restart y human. Las 50 fichas tienen preguntas, títulos y orientación en inglés; sus traducciones se importan como revisiones nuevas. Las claves basura/reciclaje se conservan por compatibilidad de persistencia y se presentan como Garbage/Recycling.

@@ -38,9 +38,9 @@ public static class CommunityQuestions
             || text == $"{q.TopicNumber} {int.Parse(q.Id[^2..], CultureInfo.InvariantCulture)}"
             || text == Normalize(q.Question) || q.Aliases.Any(a => text == Normalize(a)));
     }
-    public static string Menu => "Soy el asistente automatizado de Comunibot. Orientación comunitaria para Queens, Nueva York.\n"
+    public static string Menu => "I am Comunibot, an automated assistant. Community guidance for Queens, New York.\n"
         + string.Join("\n", All.GroupBy(q => q.TopicNumber).Select(g => $"{g.Key}. {g.First().Topic}"))
-        + "\nEscribe el número o nombre del tema, o tu pregunta. Para preparar el reporte de recolección omitida escribe basura o reciclaje. Para atención humana escribe persona. No compartas datos personales.";
+        + "\nEnter a topic number or name, or your question. To prepare a missed collection report, enter garbage or recycling. For human support, enter human. Do not share personal information.";
 
     public static CollectionTurn? TryAnswer(CollectionIntake current, string message, DateOnly today, KnowledgeEntry? evidence)
     {
@@ -49,26 +49,26 @@ public static class CommunityQuestions
         if (question is not null)
         {
             if (evidence is null || evidence.Document.Material != question.Id || evidence.State != "approved" || evidence.Document.ReviewBy < today)
-                return new(current, "No hay una respuesta aprobada y vigente para esta pregunta. La consulta queda en la cola de revisión humana. Escribe temas para explorar otras preguntas. No se ha enviado ninguna solicitud.", HandoffReason: "missing_evidence");
+                return new(current, "No approved, current answer is available for this question. Your query has been added to the human review queue. Enter topics to explore other questions. No request has been sent.", HandoffReason: "missing_evidence");
             var doc = evidence.Document;
-            return new(current, $"{question.Question}\n\n{doc.Guidance}\n\nFuente: {doc.Title}\n{doc.SourceUrl}\nOrganismo: {doc.Recipient}\nCanal oficial: {doc.ContactUrl}\nRevisión: {evidence.Id} · Vigente hasta: {doc.ReviewBy:yyyy-MM-dd}\nOrientación para Queens/NYC; no confirma elegibilidad ni presenta solicitudes. Escribe temas para consultar otra pregunta.", evidence.Id);
+            return new(current, $"{question.Question}\n\n{doc.Guidance}\n\nSource: {doc.Title}\n{doc.SourceUrl}\nAgency: {doc.Recipient}\nOfficial channel: {doc.ContactUrl}\nRevision: {evidence.Id} · Valid through: {doc.ReviewBy:yyyy-MM-dd}\nGuidance for Queens/NYC; this does not confirm eligibility or submit requests. Enter topics to explore another question.", evidence.Id);
         }
-        if (text is "temas" or "menu" or "ayuda" or "preguntas" or "hola" or "que puedes hacer")
+        if (text is "topics" or "help" or "questions" or "hello" or "hi" or "what can you do" or "temas" or "menu" or "ayuda" or "preguntas" or "hola" or "que puedes hacer")
             return new(current, Menu);
         // Exact category or token matches suggest questions; no guessed substantive answers.
         var topics = All.GroupBy(q => q.TopicNumber).Where(g => text == g.Key.ToString(CultureInfo.InvariantCulture)
             || text == Normalize(g.First().Topic)
             || g.First().Keywords.Any(k => (" " + text + " ").Contains(" " + Normalize(k) + " "))).ToArray();
         // Preserve the established collection report entry points and free-text capture fields.
-        if ((text.Contains("basura") || text.Contains("reciclaje") || text.Contains("recycling"))
+        if ((text.Contains("garbage") || text.Contains("trash") || text.Contains("basura") || text.Contains("reciclaje") || text.Contains("recycling"))
             && !All.Any(q => text == Normalize(q.Topic))) return null;
         if (topics.Length == 1 && (current.Step == "issue" || text == Normalize(topics[0].First().Topic)
             || text == topics[0].Key.ToString(CultureInfo.InvariantCulture)))
             return new(current, topics[0].First().Topic + "\n"
                 + string.Join("\n", topics[0].Select(q => $"{q.TopicNumber}.{int.Parse(q.Id[^2..], CultureInfo.InvariantCulture)} {q.Question}"))
-                + "\nEscribe el código completo (por ejemplo " + topics[0].Key + ".1) o copia una pregunta. Tus datos de captura se conservan.");
+                + "\nEnter the full code (for example " + topics[0].Key + ".1) or copy a question. Your intake details are preserved.");
         if (current.Step == "issue" && topics.Length > 1)
-            return new(current, "Tu consulta puede corresponder a varios temas. Elige uno para precisar la respuesta.\n" + Menu);
+            return new(current, "Your query may match several topics. Choose one for a more specific answer.\n" + Menu);
         return null;
     }
 }

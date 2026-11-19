@@ -7,11 +7,11 @@ public static class SubmissionAuthorization
     public static SubmissionDecision? Parse(string message)
     {
         var parts = message.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        if (parts.Length != 3 || !parts[1].Equals("envio", StringComparison.OrdinalIgnoreCase)
+        if (parts.Length != 3 || (!parts[1].Equals("send", StringComparison.OrdinalIgnoreCase) && !parts[1].Equals("envio", StringComparison.OrdinalIgnoreCase))
             || !Guid.TryParseExact(parts[2], "D", out var id) || id == Guid.Empty) return null;
         var decision = parts[0].ToLowerInvariant() switch
         {
-            "autorizo" => "approved", "rechazo" => "rejected", "revoco" => "revoked", _ => null
+            "authorize" or "autorizo" => "approved", "reject" or "rechazo" => "rejected", "revoke" or "revoco" => "revoked", _ => null
         };
         return decision is null ? null : new(id, decision);
     }

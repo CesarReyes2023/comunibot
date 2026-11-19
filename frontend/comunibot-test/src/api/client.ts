@@ -9,13 +9,13 @@ export class ApiError extends Error {
 }
 
 const errors: Record<number, string> = {
-  429: 'Demasiados intentos. Espera un minuto antes de volver a intentar.',
-  400: 'Revisa los datos. Algún campo no cumple el formato permitido.',
-  401: 'La sesión venció o la credencial no es válida. Vuelve a conectar tu sesión.',
-  403: 'Tu rol no permite realizar esta operación.',
-  404: 'Recurso no disponible. Comprueba el identificador, tus asignaciones y que la API esté en Development.',
-  409: 'No se puede aplicar este cambio al estado actual. Consulta el recurso antes de volver a intentarlo.',
-  503: 'El servicio no está listo. Comprueba PostgreSQL y las migraciones.'
+  429: 'Too many attempts. Wait a minute before trying again.',
+  400: 'Check your input. A field does not match the required format.',
+  401: 'Your session expired or your credential is invalid. Sign in again.',
+  403: 'Your role does not allow this operation.',
+  404: 'Resource unavailable. Check the ID, your assignments and API availability.',
+  409: 'This change cannot be applied to the current state. Reload the resource before trying again.',
+  503: 'The service is not ready. Check PostgreSQL and migrations.'
 };
 
 // No persistence of tokens, response bodies or citizen messages in browser storage.
@@ -28,9 +28,9 @@ export async function request<T>(path: string, token = '', method = 'GET', body?
       ...(body !== undefined ? { body: JSON.stringify(body) } : {})
     });
   } catch {
-    throw new ApiError(0, 'No se obtuvo respuesta de la API. Si estabas guardando, consulta el recurso antes de repetir: el cambio podría haberse aplicado.');
+    throw new ApiError(0, 'The API did not respond. If you were saving, reload the resource before retrying: the change may have been applied.');
   }
-  if (!response.ok) throw new ApiError(response.status, errors[response.status] ?? 'La operación falló. Consulta el recurso antes de repetir un cambio.');
+  if (!response.ok) throw new ApiError(response.status, errors[response.status] ?? 'The operation failed. Reload the resource before retrying a change.');
   if (response.status === 204) return undefined as T;
   return response.json() as Promise<T>;
 }
@@ -38,7 +38,7 @@ export async function request<T>(path: string, token = '', method = 'GET', body?
 export const uuidPattern = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}';
 export function requireId(value: string): string {
   const id = value.trim();
-  if (!new RegExp(`^${uuidPattern}$`).test(id) || id === '00000000-0000-0000-0000-000000000000') throw new Error('Introduce un UUID válido y distinto de cero.');
+  if (!new RegExp(`^${uuidPattern}$`).test(id) || id === '00000000-0000-0000-0000-000000000000') throw new Error('Enter a valid, non-zero UUID.');
   return id;
 }
 

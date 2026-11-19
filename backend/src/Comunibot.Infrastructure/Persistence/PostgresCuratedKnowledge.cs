@@ -17,7 +17,7 @@ public sealed class PostgresCuratedKnowledge(NpgsqlDataSource source, ICurrentOp
     public async Task<KnowledgeEntry> CreateAsync(KnowledgeDraft document, CancellationToken ct)
     {
         Authorize();
-        if (!document.IsValid()) throw new ArgumentException("Fuente inválida.");
+        if (!document.IsValid()) throw new ArgumentException("Invalid source.");
         await using var connection = await source.OpenConnectionAsync(ct);
         await using var transaction = await connection.BeginTransactionAsync(ct);
         var id = Guid.NewGuid();
@@ -46,7 +46,7 @@ public sealed class PostgresCuratedKnowledge(NpgsqlDataSource source, ICurrentOp
     public async Task<IReadOnlyList<KnowledgeEntry>> ListAsync(Guid? after, int limit, CancellationToken ct)
     {
         Authorize();
-        if (after == Guid.Empty || limit is < 1 or > 100) throw new ArgumentException("Paginación inválida.");
+        if (after == Guid.Empty || limit is < 1 or > 100) throw new ArgumentException("Invalid pagination.");
         await using var command = source.CreateCommand($"SELECT {Columns} FROM knowledge_revisions WHERE ($1::uuid IS NULL OR id > $1) ORDER BY id LIMIT $2");
         command.Parameters.AddWithValue(NpgsqlDbType.Uuid, (object?)after ?? DBNull.Value);
         command.Parameters.AddWithValue(limit);

@@ -17,7 +17,7 @@ public sealed class CollectionIntakeTests
         var turn = CollectionIntakeFlow.Advance(new(), message, Today);
         Assert.Equal(material, turn.State.Material);
         Assert.Equal("borough", turn.State.Step);
-        Assert.Contains("asistente automatizado", turn.Response);
+        Assert.Contains("automated assistant", turn.Response);
         Assert.Equal("borough", turn.State.Advance("Brooklyn", Today).Step);
         Assert.Equal("neighborhood", turn.State.Advance("Queens", Today).Step);
     }
@@ -42,9 +42,9 @@ public sealed class CollectionIntakeTests
         Assert.Equal("review", state.Advance("enviar", Today).Step);
         var draft = CollectionIntakeFlow.Advance(state, "confirmar", Today);
         Assert.Equal("ready", draft.State.Step);
-        Assert.Contains("BORRADOR PARA REVISIÓN", draft.Response);
-        Assert.Contains("No enviado", draft.Response);
-        Assert.Contains("pendiente de validación", draft.Response);
+        Assert.Contains("DRAFT FOR REVIEW", draft.Response);
+        Assert.Contains("Not sent", draft.Response);
+        Assert.Contains("pending validation", draft.Response);
         Assert.Equal(new CollectionIntake(), draft.State.Advance("reiniciar", Today));
     }
 
@@ -63,8 +63,8 @@ public sealed class CollectionIntakeTests
             Assert.Equal(state, state.Advance(input, Today));
             var turn = CollectionIntakeFlow.Advance(state, input, Today);
             Assert.Equal(state, turn.State);
-            Assert.Contains("No se ha registrado una autorización", turn.Response);
-            Assert.DoesNotContain("BORRADOR PARA REVISIÓN", turn.Response);
+            Assert.Contains("No authorization has been recorded", turn.Response);
+            Assert.DoesNotContain("DRAFT FOR REVIEW", turn.Response);
             Assert.Null(turn.EvidenceId);
         }
     }
@@ -89,14 +89,14 @@ public sealed class CollectionIntakeTests
             Assert.Contains("Queens", first.Response);
             await using var reopened = NpgsqlDataSource.Create(isolated);
             service = new ConversationService(new PostgresConversationStore(reopened, actor));
-            Assert.Contains("barrio", (await service.SendAsync("Queens", id, default))!.Response);
+            Assert.Contains("neighborhood", (await service.SendAsync("Queens", id, default))!.Response);
             await Assert.ThrowsAsync<PostgresException>(() => store.AppendGuidedExchangeAsync(id, false, "dato",
                 (state, _) => new(state with { Step = "ready" }, new string('x', 4001)), default));
             Assert.Equal(4, (await store.GetAsync(id, default))!.Messages.Count);
-            Assert.Contains("intersección", (await service.SendAsync("Astoria", id, default))!.Response);
+            Assert.Contains("intersection", (await service.SendAsync("Astoria", id, default))!.Response);
             await service.SendAsync("31st Ave y 35th St", id, default);
             await service.SendAsync("2026-01-15", id, default);
-            Assert.Contains("BORRADOR", (await service.SendAsync("confirmar", id, default))!.Response);
+            Assert.Contains("DRAFT", (await service.SendAsync("confirmar", id, default))!.Response);
             var stranger = new ConversationService(new PostgresConversationStore(source, new TestOperator("stranger")));
             Assert.Null(await stranger.SendAsync("reiniciar", id, default));
             Assert.Equal(12, (await store.GetAsync(id, default))!.Messages.Count);

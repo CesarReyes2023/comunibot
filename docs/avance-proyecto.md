@@ -171,3 +171,13 @@ No acredita entrega del aviso por WhatsApp ni consentimiento de producción. Fal
 - Alcance local_channel_test: no acredita entrega de aviso o vista previa por WhatsApp ni envío institucional. Falta validar cuenta/número de Meta, transporte guiado real, responsables y aviso definitivo. Las preguntas al usuario sobre cuenta y responsable permanecen sin respuesta en este corte.
 
 Ver [consentimiento](consentimiento-ciudadano.md) y [autorización](autorizacion-ciudadana.md).
+
+## English across the application — 2026-11-19
+
+Translated the UI and all newly generated bot content: menus, guidance, collection intake, summaries, draft requests, acknowledgements, consent notices, authorization previews and validation messages. English commands are supported end to end; legacy aliases and storage keys remain compatible. Added EnglishExperienceTests and exercised the persisted consent/authorization workflows with English commands.
+
+The 50 FAQ translations were imported and approved locally as new audited revisions; prior revisions remain historical. The two collection source translations remain draft because neither had a previously approved source. No initial approval was inferred from a language change. The consent notice version is local-test-en-2026-11-19, requiring new acceptance when the hash changes.
+
+Validation: TypeScript/Vite build and 18 mocked UI tests passed; four live browser journeys passed against the local API and PostgreSQL using English prompts. Backend: 259 passed, zero failed or skipped, report TestResults/8561c2015a8c44e896f869e306b13763/backend.trx. An earlier run failed on six old Spanish-text expectations; these were updated and the full suite passed. Remaining diagnostic strings were translated afterward and rebuilt. No remote deployment or remote database import was performed.
+
+See [English experience](english-experience.md).

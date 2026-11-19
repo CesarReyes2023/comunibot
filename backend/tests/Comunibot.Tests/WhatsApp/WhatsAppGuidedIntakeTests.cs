@@ -44,7 +44,7 @@ public sealed class WhatsAppGuidedIntakeTests
             await inbox.StoreAsync([new("phone", "submission", "sender", DateTime.UtcNow, "text", "autorizo")], default);
             Assert.True(await processor.ExecuteAsync(default));
             Assert.Equal(before, await Scalar(source, "SELECT state::text FROM collection_intakes"));
-            Assert.Contains("No se ha registrado una autorización", (string)(await Scalar(source, "SELECT content FROM messages ORDER BY sequence DESC LIMIT 1"))!);
+            Assert.Contains("No authorization has been recorded", (string)(await Scalar(source, "SELECT content FROM messages ORDER BY sequence DESC LIMIT 1"))!);
             Assert.Equal(1L, await Scalar(source, "SELECT count(*) FROM message_knowledge"));
             Assert.Equal(0L, await Scalar(source, "SELECT count(*) FROM local_draft_review_events"));
             Assert.Equal(0L, await Scalar(source, "SELECT count(*) FROM whatsapp_outbox"));

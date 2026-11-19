@@ -44,7 +44,7 @@ public sealed partial class PostgresConversationStore(NpgsqlDataSource dataSourc
             readState.Parameters.AddWithValue(id);
             var json = await readState.ExecuteScalarAsync(cancellationToken) as string;
             var state = json is null ? new CollectionIntake() : JsonSerializer.Deserialize<CollectionIntake>(json)
-                ?? throw new InvalidOperationException("Estado de recopilación inválido.");
+                ?? throw new InvalidOperationException("Invalid intake state.");
             KnowledgeEntry? evidence = null;
             var topic = CommunityQuestions.Find(message)?.Id ?? state.Material;
             if (topic is not null)
@@ -55,7 +55,7 @@ public sealed partial class PostgresConversationStore(NpgsqlDataSource dataSourc
             var turn = advance(state, evidence);
             evidenceId = turn.EvidenceId;
             if (evidenceId is not null && evidenceId != evidence?.Id)
-                throw new InvalidOperationException("La cita no corresponde a la evidencia aprobada.");
+                throw new InvalidOperationException("The citation does not match the approved evidence.");
             response = turn.Response;
             await using var saveState = new NpgsqlCommand("""
                 INSERT INTO collection_intakes(conversation_id, state) VALUES ($1, $2)

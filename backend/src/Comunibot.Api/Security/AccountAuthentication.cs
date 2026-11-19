@@ -19,12 +19,12 @@ public sealed record AccountAuthentication(string SigningKey, string Issuer, str
                 !Uri.TryCreate(issuer, UriKind.Absolute, out var uri) || uri.Scheme != "https" ||
                 string.IsNullOrWhiteSpace(audience) || !string.IsNullOrEmpty(developmentKey) ||
                 !string.IsNullOrEmpty(configuration["Authentication:Authority"]))
-                throw new InvalidOperationException("Configura Accounts con clave independiente de al menos 64 bytes, emisor HTTPS y audiencia; no mezcles modos de autenticacion.");
+                throw new InvalidOperationException("Configure Accounts with an independent key of at least 64 bytes, an HTTPS issuer and an audience; do not mix authentication modes.");
             return new(key, issuer!, audience, true);
         }
         if (string.IsNullOrEmpty(developmentKey)) return null;
         if (Encoding.UTF8.GetByteCount(developmentKey) < 32)
-            throw new InvalidOperationException("La clave de pruebas requiere al menos 32 bytes.");
+            throw new InvalidOperationException("The test key requires at least 32 bytes.");
         return new(developmentKey, "comunibot-local", "comunibot-api", false);
     }
 }

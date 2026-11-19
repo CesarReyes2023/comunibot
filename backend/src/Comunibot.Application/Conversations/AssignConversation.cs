@@ -8,7 +8,7 @@ public sealed class AssignConversation(IConversationAssignments store, ICurrentO
     public Task<bool> ExecuteAsync(Guid id, string? subject, string? issuer, CancellationToken ct)
     {
         if (!actor.IsAdministrator) throw new UnauthorizedAccessException();
-        if (id == Guid.Empty || !IsValidIdentity(subject, issuer)) throw new ArgumentException("Identidad de asignación inválida.");
+        if (id == Guid.Empty || !IsValidIdentity(subject, issuer)) throw new ArgumentException("Invalid assignment identity.");
         return store.SetAsync(id, subject, issuer, ct);
     }
 

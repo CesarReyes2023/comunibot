@@ -9,7 +9,7 @@ public sealed record CollectionIntake(string Step = "issue", string? Material = 
     public CollectionIntake Advance(string input, DateOnly today)
     {
         var text = input.Trim();
-        if (text.Equals("reiniciar", StringComparison.OrdinalIgnoreCase)) return new();
+        if ((text.Equals("restart", StringComparison.OrdinalIgnoreCase) || text.Equals("reiniciar", StringComparison.OrdinalIgnoreCase))) return new();
         if (IsSubmissionRequest(text) || HumanHandoff.IsRequest(text) || Step == "ready") return this;
         if (Step is "issue" or "material")
         {
@@ -23,12 +23,12 @@ public sealed record CollectionIntake(string Step = "issue", string? Material = 
         if (Step == "intersection") return IsLocation(text) ? this with { Intersection = text, Step = "date" } : this;
         if (Step == "date") return DateOnly.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
             && date <= today ? this with { ScheduledDate = text, Step = "review" } : this;
-        if (Step == "review") return text.Equals("confirmar", StringComparison.OrdinalIgnoreCase) ? this with { Step = "ready" } : this;
+        if (Step == "review") return (text.Equals("confirm", StringComparison.OrdinalIgnoreCase) || text.Equals("confirmar", StringComparison.OrdinalIgnoreCase)) ? this with { Step = "ready" } : this;
         return this;
     }
 
     public static bool IsSubmissionRequest(string input) => input.Trim().ToLowerInvariant() is
-        "enviar" or "enviar solicitud" or "autorizo" or "autorizo el envío" or "autorizo el envio" or "aprobar";
+        "send" or "send request" or "authorize" or "approve" or "enviar" or "enviar solicitud" or "autorizo" or "autorizo el envío" or "autorizo el envio" or "aprobar";
 
     private static bool IsLocation(string text) => text.Length is >= 2 and <= 120 && !text.Any(char.IsControl);
 }

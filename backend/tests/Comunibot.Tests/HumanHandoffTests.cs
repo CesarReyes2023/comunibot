@@ -120,7 +120,7 @@ public sealed class HumanHandoffTests
             Assert.Equal(state, turn.State);
             Assert.Equal("citizen_request", turn.HandoffReason);
             Assert.Null(turn.EvidenceId);
-            Assert.Contains("no inicia una conversación en vivo", turn.Response);
+            Assert.Contains("does not start a live conversation", turn.Response);
         }
         Assert.False(HumanHandoff.IsRequest("no quiero hablar con una persona"));
         Assert.False(HumanHandoff.IsRequest("La persona vive en Astoria"));
@@ -158,7 +158,7 @@ public sealed class HumanHandoffTests
             entry = (await handoffs.GetAsync(id, default))!;
             Assert.Equal("pending", entry.State);
             Assert.Equal(4, entry.Version);
-            Assert.Contains("intersección", (await chat.SendAsync("Astoria", id, default))!.Response);
+            Assert.Contains("intersection", (await chat.SendAsync("Astoria", id, default))!.Response);
         });
     }
 

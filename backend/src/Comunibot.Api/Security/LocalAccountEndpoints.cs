@@ -35,13 +35,13 @@ public static class LocalAccountEndpoints
     public static async Task CreateLocalAdministratorAsync(this WebApplication app)
     {
         var settings = AccountAuthentication.Read(app.Configuration, app.Environment);
-        if (settings is null) throw new InvalidOperationException("Habilita autenticacion de cuentas antes de crear un administrador.");
+        if (settings is null) throw new InvalidOperationException("Enable account authentication before creating an administrator.");
         var username = Environment.GetEnvironmentVariable("COMUNIBOT_LOCAL_USERNAME");
         var password = Environment.GetEnvironmentVariable("COMUNIBOT_LOCAL_PASSWORD");
         if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
-            throw new InvalidOperationException("Configura las credenciales locales en el entorno del proceso.");
+            throw new InvalidOperationException("Configure local credentials in the process environment.");
         if (settings.Hosted && password.Length < 16)
-            throw new InvalidOperationException("La contrasena del administrador alojado requiere al menos 16 caracteres.");
+            throw new InvalidOperationException("The hosted administrator password requires at least 16 characters.");
         using var scope = app.Services.CreateScope();
         await scope.ServiceProvider.GetRequiredService<ILocalAccounts>().CreateAdministratorAsync(username, password, default);
         Environment.SetEnvironmentVariable("COMUNIBOT_LOCAL_PASSWORD", null);

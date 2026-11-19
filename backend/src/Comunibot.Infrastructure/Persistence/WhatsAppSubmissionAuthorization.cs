@@ -15,12 +15,12 @@ internal static class WhatsAppSubmissionAuthorization
         var decision = SubmissionAuthorization.Parse(content);
         if (decision is not null)
             return await DecideAsync(connection, transaction, conversationId, inboxId, decision, ct);
-        if (!content.Trim().Equals("autorizar borrador", StringComparison.OrdinalIgnoreCase)) return null;
+        if (!content.Trim().Equals("authorize draft", StringComparison.OrdinalIgnoreCase) && !content.Trim().Equals("autorizar borrador", StringComparison.OrdinalIgnoreCase)) return null;
         var draft = await ReadDraftAsync(connection, transaction, conversationId, ct);
         if (draft is null || !draft.Current || !draft.EvidenceAvailable || !draft.Reviewed)
-            return "No hay un borrador actual con fuente vigente y revisión local aprobada. Solicita revisión del operador; no se registra autorización ni envío.";
+            return "No current draft has valid evidence and an approved local review. Ask for operator review; no authorization or sending is recorded.";
         var consentId = await ConsentAsync(connection, transaction, conversationId, ct);
-        if (consentId is null) return "No hay aceptación de datos vigente. Escribe privacidad. No se registra autorización.";
+        if (consentId is null) return "No current data acceptance is available. Enter privacy. No authorization is recorded.";
         var id = Guid.NewGuid();
         await using var save = new NpgsqlCommand("""
             INSERT INTO citizen_submission_offers(id,conversation_id,inbox_id,message_sequence,content_hash,evidence_id,consent_event_id)
@@ -30,8 +30,8 @@ internal static class WhatsAppSubmissionAuthorization
         save.Parameters.AddWithValue(draft.Sequence); save.Parameters.AddWithValue(draft.Hash);
         save.Parameters.AddWithValue(draft.EvidenceId); save.Parameters.AddWithValue(consentId.Value);
         await save.ExecuteNonQueryAsync(ct);
-        return $"REVISIÓN CIUDADANA — PRUEBA LOCAL\n{draft.Content}\n\nReferencia: {id:D}\nPara autorizar exclusivamente este texto y destinatario escribe AUTORIZO ENVIO {id:D}. Para rechazar: RECHAZO ENVIO {id:D}. " +
-            "El registro es una prueba del canal; no habilita transporte ni presenta solicitudes. Cualquier cambio exige una revisión nueva.";
+        return $"CITIZEN REVIEW — LOCAL TEST\n{draft.Content}\n\nReference: {id:D}\nTo authorize only this text and recipient, enter AUTHORIZE SEND {id:D}. To reject: REJECT SEND {id:D}. " +
+            "This record is a channel test; it does not enable transport or submit requests. Any change requires a new review.";
     }
 
     private static async Task<string> DecideAsync(NpgsqlConnection connection, NpgsqlTransaction transaction,
@@ -49,12 +49,12 @@ internal static class WhatsAppSubmissionAuthorization
         {
             query.Parameters.AddWithValue(decision.OfferId); query.Parameters.AddWithValue(conversationId);
             await using var reader = await query.ExecuteReaderAsync(ct);
-            if (!await reader.ReadAsync(ct)) return "Referencia no disponible para esta conversación. No se registra autorización ni envío.";
+            if (!await reader.ReadAsync(ct)) return "Reference unavailable for this conversation. No authorization or sending is recorded.";
             sequence=reader.GetInt64(0); hash=reader.GetString(1); evidenceId=reader.GetGuid(2);
             consentId=reader.GetInt64(3); previewSequence=reader.GetInt64(4); state=reader.GetString(5);
         }
         if (!SubmissionAuthorization.CanTransition(state, decision.Decision))
-            return "La decisión ya fue registrada o no admite esa transición. No se realiza ningún envío.";
+            return "The decision was already recorded or that transition is not allowed. Nothing is sent.";
         if (decision.Decision == "approved")
         {
             var draft = await ReadDraftAsync(connection, transaction, conversationId, ct);
@@ -64,16 +64,16 @@ internal static class WhatsAppSubmissionAuthorization
                 || !draft.EvidenceAvailable || !draft.Reviewed
                 || await ConsentAsync(connection,transaction,conversationId,ct)!=consentId
                 || (long)(await latest.ExecuteScalarAsync(ct))! != previewSequence)
-                return "El contexto, consentimiento, revisión o fuente cambió. Debes preparar y revisar un nuevo borrador. No se registra autorización ni envío.";
+                return "The context, consent, review or source has changed. Prepare and review a new draft. No authorization or sending is recorded.";
         }
         await using var save = new NpgsqlCommand("INSERT INTO citizen_submission_decisions(offer_id,inbox_id,decision) VALUES ($1,$2,$3)",connection,transaction);
         save.Parameters.AddWithValue(decision.OfferId); save.Parameters.AddWithValue(inboxId); save.Parameters.AddWithValue(decision.Decision);
         await save.ExecuteNonQueryAsync(ct);
         return decision.Decision switch
         {
-            "approved" => $"Autorización de prueba registrada para {decision.OfferId:D}. No se ha enviado ninguna solicitud. Para revocar: REVOCO ENVIO {decision.OfferId:D}.",
-            "rejected" => "Borrador rechazado. No se envía ninguna solicitud.",
-            _ => "Autorización revocada. Se conserva el registro histórico. No se envía ninguna solicitud."
+            "approved" => $"Test authorization recorded for {decision.OfferId:D}. No request has been sent. To revoke: REVOKE SEND {decision.OfferId:D}.",
+            "rejected" => "Draft rejected. No request is sent.",
+            _ => "Authorization revoked. The historical record is retained. No request is sent."
         };
     }
 

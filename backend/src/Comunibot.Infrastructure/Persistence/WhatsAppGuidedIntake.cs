@@ -27,7 +27,7 @@ internal static class WhatsAppGuidedIntake
         read.Parameters.AddWithValue(conversationId);
         var json = await read.ExecuteScalarAsync(ct) as string;
         var state = json is null ? new CollectionIntake() : JsonSerializer.Deserialize<CollectionIntake>(json)
-            ?? throw new InvalidOperationException("Estado de captura inválido.");
+            ?? throw new InvalidOperationException("Invalid intake state.");
         KnowledgeEntry? evidence = null;
         var topic = CommunityQuestions.Find(content)?.Id ?? state.Material;
         if (topic is not null)

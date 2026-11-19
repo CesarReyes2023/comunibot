@@ -1,9 +1,9 @@
 {
   "material": "basura",
-  "title": "NYC311: recolección omitida — basura",
+  "title": "NYC311: missed collection — garbage",
   "sourceUrl": "https://portal.311.nyc.gov/article/?kanumber=KA-01788",
-  "guidance": "NYC311 permite reportar recolección omitida desde las 8:00 del día siguiente al programado. Antes de reportar, revisar el calendario, las reglas de disposición y las excepciones indicadas en la fuente. DSNY ofrece el canal NYC311 para estos reportes. Esta orientación no verifica que un reporte particular sea elegible.",
-  "recipient": "New York City Department of Sanitation (DSNY), mediante NYC311",
+  "guidance": "NYC311 accepts missed collection reports starting at 8:00 a.m. the day after the scheduled collection. Before reporting, check the schedule, setout rules and exceptions listed in the source. DSNY provides the NYC311 channel for these reports. This guidance does not verify whether a particular report is eligible.",
+  "recipient": "New York City Department of Sanitation (DSNY), through NYC311",
   "contactUrl": "https://www.nyc.gov/site/dsny/about/contact.page",
   "reviewBy": "2026-12-07"
 }

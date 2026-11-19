@@ -20,3 +20,9 @@
 - El usuario indicó dejar el frontend para el final. Conservar el prototipo existente sin seguir desarrollándolo salvo nueva instrucción.
 - Orden: fundamentos y persistencia verificable; autenticación, autorización y auditoría; WhatsApp; clasificación; conocimiento curado y RAG; doble salida y aprobación; casos y plazos; frontend; piloto y preparación de producción.
 - Solo conocimiento aprobado para respuestas documentales; derivar a personas cuando falte evidencia. Enviar solicitudes en nombre del ciudadano requiere su aprobación explícita.
+
+## Idioma del producto
+
+- El idioma principal de la interfaz web es inglés, por instrucción del usuario. Mantener en inglés navegación, controles, mensajes y metadatos nuevos. No traducir silenciosamente mensajes ciudadanos, borradores ni fuentes revisadas; su idioma forma parte del contenido original.
+
+- El requisito de inglés cubre toda salida nueva de la app: respuestas del bot, comandos mostrados, avisos de consentimiento, autorizaciones, borradores, acuses y catálogo. Conservar claves de persistencia y entradas originales; traducir conocimiento mediante revisiones nuevas auditadas, nunca reescribir mensajes o aprobaciones históricas.

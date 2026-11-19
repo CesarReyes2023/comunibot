@@ -12,7 +12,7 @@ public sealed class PostgresHumanHandoffs(NpgsqlDataSource source, ICurrentOpera
     internal static async Task EnsureRequestedAsync(NpgsqlConnection connection, NpgsqlTransaction transaction,
         ICurrentOperator actor, Guid id, string reason, CancellationToken ct)
     {
-        if (!HumanHandoff.IsReason(reason)) throw new ArgumentException("Motivo inválido.");
+        if (!HumanHandoff.IsReason(reason)) throw new ArgumentException("Invalid reason.");
         await using var command = new NpgsqlCommand("""
             WITH changed AS (
                 INSERT INTO human_handoffs(conversation_id, reason) VALUES ($1, $4)
@@ -32,7 +32,7 @@ public sealed class PostgresHumanHandoffs(NpgsqlDataSource source, ICurrentOpera
 
     public async Task<HandoffResult> RequestAsync(Guid id, string reason, CancellationToken ct)
     {
-        if (!HumanHandoff.IsReason(reason)) throw new ArgumentException("Motivo inválido.");
+        if (!HumanHandoff.IsReason(reason)) throw new ArgumentException("Invalid reason.");
         await using var connection = await source.OpenConnectionAsync(ct);
         await using var transaction = await connection.BeginTransactionAsync(ct);
         if (!await ConversationAuthorization.LockAndAuthorizeAsync(connection, transaction, actor, id, ct))
@@ -88,7 +88,7 @@ public sealed class PostgresHumanHandoffs(NpgsqlDataSource source, ICurrentOpera
 
     public async Task<IReadOnlyList<HandoffEntry>> ListOpenAsync(Guid? after, int limit, CancellationToken ct)
     {
-        if (limit is < 1 or > 100 || after == Guid.Empty) throw new ArgumentException("Paginación inválida.");
+        if (limit is < 1 or > 100 || after == Guid.Empty) throw new ArgumentException("Invalid pagination.");
         await using var connection = await source.OpenConnectionAsync(ct);
         await using var transaction = await connection.BeginTransactionAsync(ct);
         if (!await OperatorRegistration.LockActorAsync(connection, transaction, actor, ct)) return [];

@@ -40,7 +40,7 @@ public sealed class PostgresOperatorDirectory(NpgsqlDataSource source, ICurrentO
     private void Validate(string subject, string issuer)
     {
         if (!actor.IsAdministrator) throw new UnauthorizedAccessException();
-        if (!ManageOperators.IsValidIdentity(subject, issuer)) throw new ArgumentException("Identidad inválida.");
+        if (!ManageOperators.IsValidIdentity(subject, issuer)) throw new ArgumentException("Invalid identity.");
     }
 
     private async Task AuditAsync(NpgsqlConnection connection, NpgsqlTransaction transaction,

@@ -2,26 +2,34 @@
   {
     "id": "faq-01-01",
     "topicNumber": 1,
-    "topic": "Vivienda",
+    "topic": "Housing",
     "keywords": [
       "vivienda",
       "renta",
       "alquiler",
       "desalojo",
       "apartamento",
-      "calefaccion"
+      "calefaccion",
+      "housing",
+      "rent",
+      "eviction",
+      "apartment",
+      "heating"
     ],
-    "question": "No me alcanza para pagar la renta. ¿Dónde busco ayuda?",
+    "question": "I cannot afford rent. Where can I get help?",
     "aliases": [
       "no puedo pagar la renta",
       "no me alcanza para la renta",
-      "ayuda con alquiler"
+      "ayuda con alquiler",
+      "No me alcanza para pagar la renta. ¿Dónde busco ayuda?",
+      "i cannot pay rent",
+      "help with rent"
     ],
     "document": {
       "material": "faq-01-01",
-      "title": "No me alcanza para pagar la renta. ¿Dónde busco ayuda?",
+      "title": "I cannot afford rent. Where can I get help?",
       "sourceUrl": "https://home4.nyc.gov/site/hra/help/homebase.page",
-      "guidance": "Contacta a Homebase para evaluar tu situación de vivienda y posibles apoyos. Busca la oficina que atiende tu código postal y llama antes para concertar una cita. La ayuda depende de tu situación y elegibilidad.",
+      "guidance": "Contact Homebase to assess your housing situation and possible support. Find the office serving your ZIP code and call ahead for an appointment. Assistance depends on your situation and eligibility.",
       "recipient": "HRA / HPD",
       "contactUrl": "https://home4.nyc.gov/site/hra/help/homebase.page",
       "reviewBy": "2027-02-08"
@@ -30,25 +38,33 @@
   {
     "id": "faq-01-02",
     "topicNumber": 1,
-    "topic": "Vivienda",
+    "topic": "Housing",
     "keywords": [
       "vivienda",
       "renta",
       "alquiler",
       "desalojo",
       "apartamento",
-      "calefaccion"
+      "calefaccion",
+      "housing",
+      "rent",
+      "eviction",
+      "apartment",
+      "heating"
     ],
-    "question": "¿Debo esperar una demanda para pedir ayuda con la vivienda?",
+    "question": "Should I wait for a court case before seeking housing help?",
     "aliases": [
       "me van a desalojar",
-      "riesgo de desalojo"
+      "riesgo de desalojo",
+      "¿Debo esperar una demanda para pedir ayuda con la vivienda?",
+      "eviction risk",
+      "i am being evicted"
     ],
     "document": {
       "material": "faq-01-02",
-      "title": "¿Debo esperar una demanda para pedir ayuda con la vivienda?",
+      "title": "Should I wait for a court case before seeking housing help?",
       "sourceUrl": "https://home4.nyc.gov/site/hra/help/homebase-faqs.page",
-      "guidance": "No necesitas tener un caso abierto en el tribunal para buscar ayuda en Homebase. Contacta desde los primeros problemas: atrasos de renta, pérdida de empleo o conflictos que amenacen tu vivienda.",
+      "guidance": "You do not need an open court case to seek help from Homebase. Contact them at the first signs of trouble, such as rent arrears, job loss or conflicts that threaten your housing.",
       "recipient": "HRA / HPD",
       "contactUrl": "https://home4.nyc.gov/site/hra/help/homebase-faqs.page",
       "reviewBy": "2027-02-08"
@@ -57,25 +73,33 @@
   {
     "id": "faq-01-03",
     "topicNumber": 1,
-    "topic": "Vivienda",
+    "topic": "Housing",
     "keywords": [
       "vivienda",
       "renta",
       "alquiler",
       "desalojo",
       "apartamento",
-      "calefaccion"
+      "calefaccion",
+      "housing",
+      "rent",
+      "eviction",
+      "apartment",
+      "heating"
     ],
-    "question": "¿Dónde puedo buscar una vivienda más económica?",
+    "question": "Where can I find more affordable housing?",
     "aliases": [
       "busco vivienda barata",
-      "vivienda asequible"
+      "vivienda asequible",
+      "¿Dónde puedo buscar una vivienda más económica?",
+      "affordable housing",
+      "i need affordable housing"
     ],
     "document": {
       "material": "faq-01-03",
-      "title": "¿Dónde puedo buscar una vivienda más económica?",
+      "title": "Where can I find more affordable housing?",
       "sourceUrl": "https://home4.nyc.gov/site/hra/help/affordable-housing.page",
-      "guidance": "NYC Housing Connect publica oportunidades de vivienda asequible. Revisa los requisitos de ingresos y tamaño del hogar de cada convocatoria. Presentar una solicitud no garantiza la asignación de una vivienda.",
+      "guidance": "NYC Housing Connect lists affordable housing opportunities. Check the income and household-size requirements for each listing. Applying does not guarantee a housing placement.",
       "recipient": "HRA / HPD",
       "contactUrl": "https://home4.nyc.gov/site/hra/help/affordable-housing.page",
       "reviewBy": "2027-02-08"
@@ -84,25 +108,33 @@
   {
     "id": "faq-01-04",
     "topicNumber": 1,
-    "topic": "Vivienda",
+    "topic": "Housing",
     "keywords": [
       "vivienda",
       "renta",
       "alquiler",
       "desalojo",
       "apartamento",
-      "calefaccion"
+      "calefaccion",
+      "housing",
+      "rent",
+      "eviction",
+      "apartment",
+      "heating"
     ],
-    "question": "El dueño no arregla las filtraciones del apartamento.",
+    "question": "My landlord is not fixing leaks in my apartment.",
     "aliases": [
       "el dueño no arregla",
-      "filtraciones en mi apartamento"
+      "filtraciones en mi apartamento",
+      "El dueño no arregla las filtraciones del apartamento.",
+      "my landlord will not fix the leak",
+      "leaks in my apartment"
     ],
     "document": {
       "material": "faq-01-04",
-      "title": "El dueño no arregla las filtraciones del apartamento.",
+      "title": "My landlord is not fixing leaks in my apartment.",
       "sourceUrl": "https://www.nyc.gov/site/hpd/services-and-information/tenants-rights-and-responsibilities.page",
-      "guidance": "Comunica el problema al propietario o administrador y conserva constancia. Si no lo atienden, puedes presentar una queja de mantenimiento al 311 indicando el daño y la ubicación.",
+      "guidance": "Notify your landlord or building manager and keep a record. If they do not address the issue, you can file a maintenance complaint with 311, describing the damage and location.",
       "recipient": "HRA / HPD",
       "contactUrl": "https://www.nyc.gov/site/hpd/services-and-information/tenants-rights-and-responsibilities.page",
       "reviewBy": "2027-02-08"
@@ -111,25 +143,34 @@
   {
     "id": "faq-01-05",
     "topicNumber": 1,
-    "topic": "Vivienda",
+    "topic": "Housing",
     "keywords": [
       "vivienda",
       "renta",
       "alquiler",
       "desalojo",
       "apartamento",
-      "calefaccion"
+      "calefaccion",
+      "housing",
+      "rent",
+      "eviction",
+      "apartment",
+      "heating"
     ],
-    "question": "No tengo agua caliente o calefacción. ¿Qué hago?",
+    "question": "I have no hot water or heating. What should I do?",
     "aliases": [
       "no tengo agua caliente",
-      "no tengo calefaccion"
+      "no tengo calefaccion",
+      "No tengo agua caliente o calefacción. ¿Qué hago?",
+      "no heating",
+      "i have no heating",
+      "no hot water"
     ],
     "document": {
       "material": "faq-01-05",
-      "title": "No tengo agua caliente o calefacción. ¿Qué hago?",
+      "title": "I have no hot water or heating. What should I do?",
       "sourceUrl": "https://www.nyc.gov/site/hpd/services-and-information/tenants-rights-and-responsibilities.page",
-      "guidance": "Informa al propietario o administrador. Si el problema continúa, repórtalo al 311 con la dirección, apartamento y servicio afectado. Las obligaciones de calefacción dependen de temporada y temperaturas; el agua caliente tiene requisitos durante todo el año.",
+      "guidance": "Notify your landlord or building manager. If the problem continues, report it to 311 with the address, apartment and affected service. Heating requirements depend on the season and temperatures; hot water requirements apply year-round.",
       "recipient": "HRA / HPD",
       "contactUrl": "https://www.nyc.gov/site/hpd/services-and-information/tenants-rights-and-responsibilities.page",
       "reviewBy": "2027-02-08"
@@ -138,22 +179,28 @@
   {
     "id": "faq-02-01",
     "topicNumber": 2,
-    "topic": "Limpieza y reciclaje",
+    "topic": "Sanitation and recycling",
     "keywords": [
       "limpieza",
       "residuos",
       "ratas",
-      "escombros"
+      "escombros",
+      "sanitation",
+      "waste",
+      "rats",
+      "debris"
     ],
-    "question": "No recogieron la basura. ¿Cuándo puedo reportarlo?",
+    "question": "My garbage was not collected. When can I report it?",
     "aliases": [
-      "cuando reporto basura no recogida"
+      "cuando reporto basura no recogida",
+      "No recogieron la basura. ¿Cuándo puedo reportarlo?",
+      "when can i report missed garbage collection"
     ],
     "document": {
       "material": "faq-02-01",
-      "title": "No recogieron la basura. ¿Cuándo puedo reportarlo?",
+      "title": "My garbage was not collected. When can I report it?",
       "sourceUrl": "https://portal.311.nyc.gov/article/?kanumber=KA-01788",
-      "guidance": "Puedes reportar una recolección omitida desde las 8:00 a. m. del día siguiente al programado. Antes verifica el calendario, posibles suspensiones y que colocaste los residuos correctamente. Conserva el número del reporte para consultarlo.",
+      "guidance": "You can report a missed collection starting at 8:00 a.m. the day after the scheduled collection. First check the schedule, possible suspensions and whether you set out the waste correctly. Keep the report number for follow-up.",
       "recipient": "DSNY / NYC311",
       "contactUrl": "https://portal.311.nyc.gov/article/?kanumber=KA-01788",
       "reviewBy": "2027-02-08"
@@ -162,23 +209,30 @@
   {
     "id": "faq-02-02",
     "topicNumber": 2,
-    "topic": "Limpieza y reciclaje",
+    "topic": "Sanitation and recycling",
     "keywords": [
       "limpieza",
       "residuos",
       "ratas",
-      "escombros"
+      "escombros",
+      "sanitation",
+      "waste",
+      "rats",
+      "debris"
     ],
-    "question": "Recogieron la basura, pero dejaron el reciclaje.",
+    "question": "The garbage was collected, but the recycling was left behind.",
     "aliases": [
       "cuando reporto reciclaje no recogido",
-      "dejaron el reciclaje"
+      "dejaron el reciclaje",
+      "Recogieron la basura, pero dejaron el reciclaje.",
+      "they left the recycling",
+      "when can i report missed recycling"
     ],
     "document": {
       "material": "faq-02-02",
-      "title": "Recogieron la basura, pero dejaron el reciclaje.",
+      "title": "The garbage was collected, but the recycling was left behind.",
       "sourceUrl": "https://portal.311.nyc.gov/article/?kanumber=KA-01788",
-      "guidance": "Reporta específicamente la recolección de reciclaje omitida. Verifica el calendario y la separación de materiales; indica qué dejaron y la dirección exacta. El reporte se admite desde las 8:00 a. m. del día siguiente a la recolección programada.",
+      "guidance": "Report the missed recycling collection specifically. Check the schedule and material separation; describe what was left and give the exact address. Reports are accepted starting at 8:00 a.m. the day after the scheduled collection.",
       "recipient": "DSNY / NYC311",
       "contactUrl": "https://portal.311.nyc.gov/article/?kanumber=KA-01788",
       "reviewBy": "2027-02-08"
@@ -187,24 +241,31 @@
   {
     "id": "faq-02-03",
     "topicNumber": 2,
-    "topic": "Limpieza y reciclaje",
+    "topic": "Sanitation and recycling",
     "keywords": [
       "limpieza",
       "residuos",
       "ratas",
-      "escombros"
+      "escombros",
+      "sanitation",
+      "waste",
+      "rats",
+      "debris"
     ],
-    "question": "Están tirando escombros o muebles en mi cuadra.",
+    "question": "People are dumping debris or furniture on my block.",
     "aliases": [
       "tiran escombros",
       "tiraron muebles",
-      "vertido ilegal"
+      "vertido ilegal",
+      "Están tirando escombros o muebles en mi cuadra.",
+      "illegal dumping",
+      "dumped furniture"
     ],
     "document": {
       "material": "faq-02-03",
-      "title": "Están tirando escombros o muebles en mi cuadra.",
+      "title": "People are dumping debris or furniture on my block.",
       "sourceUrl": "https://www.nyc.gov/site/dsny/what-we-do/cleaning/illegal-dumping.page",
-      "guidance": "Puedes reportar un vertido ilegal a DSNY. Anota la ubicación, el material y cuándo lo observaste. Documenta solo si puedes hacerlo sin exponerte; no confrontes a quienes estén tirando residuos.",
+      "guidance": "You can report illegal dumping to DSNY. Note the location, material and when you saw it. Document it only if you can do so safely; do not confront people dumping waste.",
       "recipient": "DSNY / NYC311",
       "contactUrl": "https://www.nyc.gov/site/dsny/what-we-do/cleaning/illegal-dumping.page",
       "reviewBy": "2027-02-08"
@@ -213,23 +274,30 @@
   {
     "id": "faq-02-04",
     "topicNumber": 2,
-    "topic": "Limpieza y reciclaje",
+    "topic": "Sanitation and recycling",
     "keywords": [
       "limpieza",
       "residuos",
       "ratas",
-      "escombros"
+      "escombros",
+      "sanitation",
+      "waste",
+      "rats",
+      "debris"
     ],
-    "question": "Hay ratas cerca de mi edificio.",
+    "question": "There are rats near my building.",
     "aliases": [
       "hay ratas",
-      "ratas en mi edificio"
+      "ratas en mi edificio",
+      "Hay ratas cerca de mi edificio.",
+      "there are rats",
+      "rats in my building"
     ],
     "document": {
       "material": "faq-02-04",
-      "title": "Hay ratas cerca de mi edificio.",
+      "title": "There are rats near my building.",
       "sourceUrl": "https://www.nyc.gov/site/doh/health/health-topics/rats.page",
-      "guidance": "Reporta al 311 la dirección y lo observado: avistamientos, madrigueras o señales de actividad. La queja permite canalizar la situación para su evaluación.",
+      "guidance": "Report the address and what you observed to 311: sightings, burrows or signs of activity. The complaint helps route the situation for assessment.",
       "recipient": "DSNY / NYC311",
       "contactUrl": "https://www.nyc.gov/site/doh/health/health-topics/rats.page",
       "reviewBy": "2027-02-08"
@@ -238,23 +306,30 @@
   {
     "id": "faq-02-05",
     "topicNumber": 2,
-    "topic": "Limpieza y reciclaje",
+    "topic": "Sanitation and recycling",
     "keywords": [
       "limpieza",
       "residuos",
       "ratas",
-      "escombros"
+      "escombros",
+      "sanitation",
+      "waste",
+      "rats",
+      "debris"
     ],
-    "question": "La acera está llena de basura. ¿Dónde aviso?",
+    "question": "The sidewalk is covered in garbage. Where do I report it?",
     "aliases": [
       "acera sucia",
-      "basura en la acera"
+      "basura en la acera",
+      "La acera está llena de basura. ¿Dónde aviso?",
+      "dirty sidewalk",
+      "garbage on the sidewalk"
     ],
     "document": {
       "material": "faq-02-05",
-      "title": "La acera está llena de basura. ¿Dónde aviso?",
+      "title": "The sidewalk is covered in garbage. Where do I report it?",
       "sourceUrl": "https://www.nyc.gov/site/dsny/about/contact.page",
-      "guidance": "Presenta una queja por acera sucia al 311. Describe la ubicación y la acumulación, distinguiendo residuos abandonados de una recolección domiciliaria omitida.",
+      "guidance": "File a dirty-sidewalk complaint with 311. Describe the location and accumulation, distinguishing abandoned waste from a missed household collection.",
       "recipient": "DSNY / NYC311",
       "contactUrl": "https://www.nyc.gov/site/dsny/about/contact.page",
       "reviewBy": "2027-02-08"
@@ -263,24 +338,31 @@
   {
     "id": "faq-03-01",
     "topicNumber": 3,
-    "topic": "Inundaciones",
+    "topic": "Flooding",
     "keywords": [
       "inundaciones",
       "inundacion",
       "drenaje",
       "alcantarilla",
-      "aguas residuales"
+      "aguas residuales",
+      "flooding",
+      "flood",
+      "drain",
+      "sewer"
     ],
-    "question": "Mi calle se inunda cada vez que llueve.",
+    "question": "My street floods whenever it rains.",
     "aliases": [
       "mi calle se inunda",
-      "calle inundada"
+      "calle inundada",
+      "Mi calle se inunda cada vez que llueve.",
+      "my street floods",
+      "flooded street"
     ],
     "document": {
       "material": "faq-03-01",
-      "title": "Mi calle se inunda cada vez que llueve.",
+      "title": "My street floods whenever it rains.",
       "sourceUrl": "https://www.nyc.gov/site/em/ready/be-ready-new-york.page",
-      "guidance": "Reporta la inundación al 311 indicando intersección, fecha y cómo afecta los accesos. Si hay personas en peligro inmediato, llama al 911.",
+      "guidance": "Report the flooding to 311 with the intersection, date and how it affects access. If people are in immediate danger, call 911.",
       "recipient": "DEP / NYC Emergency Management",
       "contactUrl": "https://www.nyc.gov/site/em/ready/be-ready-new-york.page",
       "reviewBy": "2027-02-08"
@@ -289,24 +371,31 @@
   {
     "id": "faq-03-02",
     "topicNumber": 3,
-    "topic": "Inundaciones",
+    "topic": "Flooding",
     "keywords": [
       "inundaciones",
       "inundacion",
       "drenaje",
       "alcantarilla",
-      "aguas residuales"
+      "aguas residuales",
+      "flooding",
+      "flood",
+      "drain",
+      "sewer"
     ],
-    "question": "La alcantarilla de la esquina está tapada.",
+    "question": "The drain at the corner is blocked.",
     "aliases": [
       "alcantarilla tapada",
-      "drenaje tapado"
+      "drenaje tapado",
+      "La alcantarilla de la esquina está tapada.",
+      "blocked drain",
+      "blocked catch basin"
     ],
     "document": {
       "material": "faq-03-02",
-      "title": "La alcantarilla de la esquina está tapada.",
+      "title": "The drain at the corner is blocked.",
       "sourceUrl": "https://www.nyc.gov/site/dep/environment/flood-prevention.page",
-      "guidance": "Reporta un sumidero obstruido o dañado al 311. Indica la esquina y qué observas: basura acumulada, rejilla dañada o agua que no drena.",
+      "guidance": "Report a blocked or damaged catch basin to 311. Identify the corner and what you see: accumulated trash, a damaged grate or water that does not drain.",
       "recipient": "DEP / NYC Emergency Management",
       "contactUrl": "https://www.nyc.gov/site/dep/environment/flood-prevention.page",
       "reviewBy": "2027-02-08"
@@ -315,24 +404,31 @@
   {
     "id": "faq-03-03",
     "topicNumber": 3,
-    "topic": "Inundaciones",
+    "topic": "Flooding",
     "keywords": [
       "inundaciones",
       "inundacion",
       "drenaje",
       "alcantarilla",
-      "aguas residuales"
+      "aguas residuales",
+      "flooding",
+      "flood",
+      "drain",
+      "sewer"
     ],
-    "question": "Están entrando aguas residuales a mi casa.",
+    "question": "Sewage is entering my home.",
     "aliases": [
       "aguas negras en mi casa",
-      "retorno de aguas residuales"
+      "retorno de aguas residuales",
+      "Están entrando aguas residuales a mi casa.",
+      "sewer backup",
+      "sewage in my home"
     ],
     "document": {
       "material": "faq-03-03",
-      "title": "Están entrando aguas residuales a mi casa.",
+      "title": "Sewage is entering my home.",
       "sourceUrl": "https://www.nyc.gov/site/dep/water/sewer-backup.page",
-      "guidance": "Reporta inmediatamente el retorno de aguas residuales al 311 o al canal en línea de DEP. Proporciona tus datos de contacto directamente a la agencia para facilitar la investigación y conserva el número del reporte.",
+      "guidance": "Report a sewer backup immediately to 311 or through the DEP online channel. Give your contact details directly to the agency to help with its investigation and keep the report number.",
       "recipient": "DEP / NYC Emergency Management",
       "contactUrl": "https://www.nyc.gov/site/dep/water/sewer-backup.page",
       "reviewBy": "2027-02-08"
@@ -341,24 +437,31 @@
   {
     "id": "faq-03-04",
     "topicNumber": 3,
-    "topic": "Inundaciones",
+    "topic": "Flooding",
     "keywords": [
       "inundaciones",
       "inundacion",
       "drenaje",
       "alcantarilla",
-      "aguas residuales"
+      "aguas residuales",
+      "flooding",
+      "flood",
+      "drain",
+      "sewer"
     ],
-    "question": "¿Puedo cruzar una calle inundada con mi carro?",
+    "question": "Can I drive through a flooded street?",
     "aliases": [
       "cruzar calle inundada",
-      "conducir en inundacion"
+      "conducir en inundacion",
+      "¿Puedo cruzar una calle inundada con mi carro?",
+      "driving through floodwater",
+      "crossing a flooded street"
     ],
     "document": {
       "material": "faq-03-04",
-      "title": "¿Puedo cruzar una calle inundada con mi carro?",
+      "title": "Can I drive through a flooded street?",
       "sourceUrl": "https://www.nyc.gov/site/em/ready/be-ready-new-york.page",
-      "guidance": "Evita conducir o caminar por agua de inundación: su profundidad y peligros pueden no ser visibles. Busca una ruta segura y sigue las instrucciones oficiales durante la emergencia.",
+      "guidance": "Avoid driving or walking through floodwater: its depth and hazards may not be visible. Find a safe route and follow official instructions during the emergency.",
       "recipient": "DEP / NYC Emergency Management",
       "contactUrl": "https://www.nyc.gov/site/em/ready/be-ready-new-york.page",
       "reviewBy": "2027-02-08"
@@ -367,24 +470,30 @@
   {
     "id": "faq-03-05",
     "topicNumber": 3,
-    "topic": "Inundaciones",
+    "topic": "Flooding",
     "keywords": [
       "inundaciones",
       "inundacion",
       "drenaje",
       "alcantarilla",
-      "aguas residuales"
+      "aguas residuales",
+      "flooding",
+      "flood",
+      "drain",
+      "sewer"
     ],
-    "question": "Ya reporté el desbordamiento. ¿Cómo doy seguimiento?",
+    "question": "I reported a sewer overflow. How do I follow up?",
     "aliases": [
       "seguimiento de desbordamiento",
-      "seguimiento de aguas residuales"
+      "seguimiento de aguas residuales",
+      "Ya reporté el desbordamiento. ¿Cómo doy seguimiento?",
+      "sewer backup follow up"
     ],
     "document": {
       "material": "faq-03-05",
-      "title": "Ya reporté el desbordamiento. ¿Cómo doy seguimiento?",
+      "title": "I reported a sewer overflow. How do I follow up?",
       "sourceUrl": "https://www.nyc.gov/site/dep/water/sewer-backup.page",
-      "guidance": "Conserva el número de solicitud de 311 y cualquier número de seguimiento que DEP te proporcione. Úsalos al consultar el incidente original. El registro de un reporte no confirma que el problema esté resuelto.",
+      "guidance": "Keep your 311 service request number and any tracking number DEP provides. Use them when checking the original incident. Filing a report does not confirm that the problem has been resolved.",
       "recipient": "DEP / NYC Emergency Management",
       "contactUrl": "https://www.nyc.gov/site/dep/water/sewer-backup.page",
       "reviewBy": "2027-02-08"
@@ -393,24 +502,32 @@
   {
     "id": "faq-04-01",
     "topicNumber": 4,
-    "topic": "Seguridad",
+    "topic": "Public safety",
     "keywords": [
       "seguridad",
       "robo",
       "asalto",
       "delito",
-      "victima"
+      "victima",
+      "safety",
+      "robbery",
+      "assault",
+      "crime",
+      "victim"
     ],
-    "question": "Están asaltando a alguien. ¿Qué hago?",
+    "question": "Someone is being assaulted. What should I do?",
     "aliases": [
       "estan asaltando",
-      "asalto en curso"
+      "asalto en curso",
+      "Están asaltando a alguien. ¿Qué hago?",
+      "assault in progress",
+      "someone is being assaulted"
     ],
     "document": {
       "material": "faq-04-01",
-      "title": "Están asaltando a alguien. ¿Qué hago?",
+      "title": "Someone is being assaulted. What should I do?",
       "sourceUrl": "https://www.nyc.gov/site/nypd/services/victim-services/how-to-report-a-crime.page",
-      "guidance": "Busca un lugar seguro y llama al 911. Indica primero la ubicación y si hay personas heridas o peligro inmediato. No esperes a reunir toda la información para pedir ayuda. Este chat no contacta servicios de emergencia.",
+      "guidance": "Get to a safe place and call 911. Give the location first and say whether anyone is injured or in immediate danger. Do not wait to gather every detail before asking for help. This chat does not contact emergency services.",
       "recipient": "NYPD",
       "contactUrl": "https://www.nyc.gov/site/nypd/services/victim-services/how-to-report-a-crime.page",
       "reviewBy": "2027-02-08"
@@ -419,24 +536,32 @@
   {
     "id": "faq-04-02",
     "topicNumber": 4,
-    "topic": "Seguridad",
+    "topic": "Public safety",
     "keywords": [
       "seguridad",
       "robo",
       "asalto",
       "delito",
-      "victima"
+      "victima",
+      "safety",
+      "robbery",
+      "assault",
+      "crime",
+      "victim"
     ],
-    "question": "Me robaron ayer y ahora estoy a salvo. ¿Dónde denuncio?",
+    "question": "I was robbed yesterday and am safe now. Where can I report it?",
     "aliases": [
       "me robaron ayer",
-      "denunciar un robo"
+      "denunciar un robo",
+      "Me robaron ayer y ahora estoy a salvo. ¿Dónde denuncio?",
+      "i was robbed yesterday",
+      "report a robbery"
     ],
     "document": {
       "material": "faq-04-02",
-      "title": "Me robaron ayer y ahora estoy a salvo. ¿Dónde denuncio?",
+      "title": "I was robbed yesterday and am safe now. Where can I report it?",
       "sourceUrl": "https://www.nyc.gov/site/nypd/services/victim-services/how-to-report-a-crime.page",
-      "guidance": "Puedes acudir a una comisaría para presentar el reporte. Algunos incidentes admiten denuncia en línea; comprueba los criterios del servicio oficial. Si el peligro es inmediato o el delito está ocurriendo, llama al 911.",
+      "guidance": "You can visit a police precinct to file a report. Some incidents can be reported online; check the official service criteria. If there is immediate danger or a crime is happening now, call 911.",
       "recipient": "NYPD",
       "contactUrl": "https://www.nyc.gov/site/nypd/services/victim-services/how-to-report-a-crime.page",
       "reviewBy": "2027-02-08"
@@ -445,23 +570,30 @@
   {
     "id": "faq-04-03",
     "topicNumber": 4,
-    "topic": "Seguridad",
+    "topic": "Public safety",
     "keywords": [
       "seguridad",
       "robo",
       "asalto",
       "delito",
-      "victima"
+      "victima",
+      "safety",
+      "robbery",
+      "assault",
+      "crime",
+      "victim"
     ],
-    "question": "¿Qué información debo dar al reportar un delito?",
+    "question": "What information should I provide when reporting a crime?",
     "aliases": [
-      "datos para denunciar delito"
+      "datos para denunciar delito",
+      "¿Qué información debo dar al reportar un delito?",
+      "information for reporting a crime"
     ],
     "document": {
       "material": "faq-04-03",
-      "title": "¿Qué información debo dar al reportar un delito?",
+      "title": "What information should I provide when reporting a crime?",
       "sourceUrl": "https://www.nyc.gov/site/nypd/services/victim-services/how-to-report-a-crime.page",
-      "guidance": "Explica qué ocurrió, dónde y cuándo. Indica si hubo lesiones y los detalles que recuerdes. Distingue lo que observaste directamente de lo que no sabes con certeza. Comparte la información sensible directamente con la autoridad.",
+      "guidance": "Explain what happened, where and when. Mention injuries and the details you remember. Distinguish what you directly observed from what you are unsure about. Share sensitive information directly with the authorities.",
       "recipient": "NYPD",
       "contactUrl": "https://www.nyc.gov/site/nypd/services/victim-services/how-to-report-a-crime.page",
       "reviewBy": "2027-02-08"
@@ -470,24 +602,32 @@
   {
     "id": "faq-04-04",
     "topicNumber": 4,
-    "topic": "Seguridad",
+    "topic": "Public safety",
     "keywords": [
       "seguridad",
       "robo",
       "asalto",
       "delito",
-      "victima"
+      "victima",
+      "safety",
+      "robbery",
+      "assault",
+      "crime",
+      "victim"
     ],
-    "question": "Fui víctima y necesito acompañamiento.",
+    "question": "I was a victim of crime and need support.",
     "aliases": [
       "ayuda a victimas",
-      "acompañamiento a victimas"
+      "acompañamiento a victimas",
+      "Fui víctima y necesito acompañamiento.",
+      "victim support",
+      "i need victim support"
     ],
     "document": {
       "material": "faq-04-04",
-      "title": "Fui víctima y necesito acompañamiento.",
+      "title": "I was a victim of crime and need support.",
       "sourceUrl": "https://www.nyc.gov/site/nypd/services/victim-services/cvap.page",
-      "guidance": "Pregunta por el Crime Victim Assistance Program: dispone de profesionales de apoyo en comisarías para víctimas de violencia doméstica y otros delitos. Si hay peligro inmediato, llama al 911.",
+      "guidance": "Ask about the Crime Victim Assistance Program, which provides support professionals at precincts for victims of domestic violence and other crimes. If there is immediate danger, call 911.",
       "recipient": "NYPD",
       "contactUrl": "https://www.nyc.gov/site/nypd/services/victim-services/cvap.page",
       "reviewBy": "2027-02-08"
@@ -496,23 +636,30 @@
   {
     "id": "faq-04-05",
     "topicNumber": 4,
-    "topic": "Seguridad",
+    "topic": "Public safety",
     "keywords": [
       "seguridad",
       "robo",
       "asalto",
       "delito",
-      "victima"
+      "victima",
+      "safety",
+      "robbery",
+      "assault",
+      "crime",
+      "victim"
     ],
-    "question": "No sé si lo que me pasó constituye un delito.",
+    "question": "I am not sure whether what happened was a crime.",
     "aliases": [
-      "no se si es delito"
+      "no se si es delito",
+      "No sé si lo que me pasó constituye un delito.",
+      "was this a crime"
     ],
     "document": {
       "material": "faq-04-05",
-      "title": "No sé si lo que me pasó constituye un delito.",
+      "title": "I am not sure whether what happened was a crime.",
       "sourceUrl": "https://www.nyc.gov/site/nypd/services/victim-services/frequently-asked-questions.page",
-      "guidance": "Puedes explicar los hechos en tu comisaría para recibir orientación. Si la situación está ocurriendo y hay peligro inmediato, llama al 911. El bot no determina si se cometió un delito.",
+      "guidance": "You can explain the facts at your police precinct for guidance. If the situation is happening now and there is immediate danger, call 911. The bot does not determine whether a crime occurred.",
       "recipient": "NYPD",
       "contactUrl": "https://www.nyc.gov/site/nypd/services/victim-services/frequently-asked-questions.page",
       "reviewBy": "2027-02-08"
@@ -521,24 +668,32 @@
   {
     "id": "faq-05-01",
     "topicNumber": 5,
-    "topic": "Calles y movilidad",
+    "topic": "Streets and transportation",
     "keywords": [
       "calles",
       "movilidad",
       "baches",
       "semaforo",
-      "transito"
+      "transito",
+      "street",
+      "pothole",
+      "traffic",
+      "sidewalk",
+      "transportation"
     ],
-    "question": "Hay un bache grande frente a mi casa.",
+    "question": "There is a large pothole outside my home.",
     "aliases": [
       "hay un bache",
-      "bache en mi calle"
+      "bache en mi calle",
+      "Hay un bache grande frente a mi casa.",
+      "pothole",
+      "large pothole"
     ],
     "document": {
       "material": "faq-05-01",
-      "title": "Hay un bache grande frente a mi casa.",
+      "title": "There is a large pothole outside my home.",
       "sourceUrl": "https://www.nyc.gov/html/dot/html/contact/customer-service.shtml",
-      "guidance": "Repórtalo mediante el formulario de baches de NYC DOT o el canal correspondiente de 311. Identifica la calle, intersecciones cercanas y ubicación del daño.",
+      "guidance": "Report it through the NYC DOT pothole form or the relevant 311 channel. Identify the street, nearby intersections and location of the damage.",
       "recipient": "NYC DOT",
       "contactUrl": "https://www.nyc.gov/html/dot/html/contact/customer-service.shtml",
       "reviewBy": "2027-02-08"
@@ -547,24 +702,32 @@
   {
     "id": "faq-05-02",
     "topicNumber": 5,
-    "topic": "Calles y movilidad",
+    "topic": "Streets and transportation",
     "keywords": [
       "calles",
       "movilidad",
       "baches",
       "semaforo",
-      "transito"
+      "transito",
+      "street",
+      "pothole",
+      "traffic",
+      "sidewalk",
+      "transportation"
     ],
-    "question": "El semáforo no funciona.",
+    "question": "The traffic light is not working.",
     "aliases": [
       "semaforo dañado",
-      "semaforo no funciona"
+      "semaforo no funciona",
+      "El semáforo no funciona.",
+      "broken traffic light",
+      "traffic light not working"
     ],
     "document": {
       "material": "faq-05-02",
-      "title": "El semáforo no funciona.",
+      "title": "The traffic light is not working.",
       "sourceUrl": "https://www.nyc.gov/html/dot/html/contact/customer-service.shtml",
-      "guidance": "Llama al 311 para reportar inmediatamente un semáforo vehicular o peatonal averiado. Indica la intersección y qué señal está fallando.",
+      "guidance": "Call 311 to report a faulty vehicle or pedestrian traffic signal immediately. Give the intersection and explain which signal is failing.",
       "recipient": "NYC DOT",
       "contactUrl": "https://www.nyc.gov/html/dot/html/contact/customer-service.shtml",
       "reviewBy": "2027-02-08"
@@ -573,24 +736,32 @@
   {
     "id": "faq-05-03",
     "topicNumber": 5,
-    "topic": "Calles y movilidad",
+    "topic": "Streets and transportation",
     "keywords": [
       "calles",
       "movilidad",
       "baches",
       "semaforo",
-      "transito"
+      "transito",
+      "street",
+      "pothole",
+      "traffic",
+      "sidewalk",
+      "transportation"
     ],
-    "question": "Falta una señal de STOP o está tapada.",
+    "question": "A STOP sign is missing or blocked.",
     "aliases": [
       "falta señal de stop",
-      "señal vial dañada"
+      "señal vial dañada",
+      "Falta una señal de STOP o está tapada.",
+      "missing stop sign",
+      "blocked stop sign"
     ],
     "document": {
       "material": "faq-05-03",
-      "title": "Falta una señal de STOP o está tapada.",
+      "title": "A STOP sign is missing or blocked.",
       "sourceUrl": "https://www.nyc.gov/html/dot/html/contact/customer-service.shtml",
-      "guidance": "Reporta a DOT una señal vial faltante, ilegible o dañada. Describe la señal y su ubicación; se priorizan las que afectan directamente la seguridad.",
+      "guidance": "Report a missing, illegible or damaged traffic sign to DOT. Describe the sign and its location; signs directly affecting safety are prioritized.",
       "recipient": "NYC DOT",
       "contactUrl": "https://www.nyc.gov/html/dot/html/contact/customer-service.shtml",
       "reviewBy": "2027-02-08"
@@ -599,24 +770,32 @@
   {
     "id": "faq-05-04",
     "topicNumber": 5,
-    "topic": "Calles y movilidad",
+    "topic": "Streets and transportation",
     "keywords": [
       "calles",
       "movilidad",
       "baches",
       "semaforo",
-      "transito"
+      "transito",
+      "street",
+      "pothole",
+      "traffic",
+      "sidewalk",
+      "transportation"
     ],
-    "question": "Una obra bloquea la acera y no puedo pasar.",
+    "question": "Construction is blocking the sidewalk.",
     "aliases": [
       "obra bloquea acera",
-      "acera bloqueada"
+      "acera bloqueada",
+      "Una obra bloquea la acera y no puedo pasar.",
+      "blocked sidewalk",
+      "construction blocking sidewalk"
     ],
     "document": {
       "material": "faq-05-04",
-      "title": "Una obra bloquea la acera y no puedo pasar.",
+      "title": "Construction is blocking the sidewalk.",
       "sourceUrl": "https://www.nyc.gov/html/dot/html/contact/customer-service.shtml",
-      "guidance": "Reporta la obstrucción al 311. Explica la ubicación y cómo impide el paso, especialmente si afecta a personas en silla de ruedas o que necesitan una ruta accesible.",
+      "guidance": "Report the obstruction to 311. Explain the location and how it blocks passage, especially if it affects wheelchair users or people who need an accessible route.",
       "recipient": "NYC DOT",
       "contactUrl": "https://www.nyc.gov/html/dot/html/contact/customer-service.shtml",
       "reviewBy": "2027-02-08"
@@ -625,24 +804,32 @@
   {
     "id": "faq-05-05",
     "topicNumber": 5,
-    "topic": "Calles y movilidad",
+    "topic": "Streets and transportation",
     "keywords": [
       "calles",
       "movilidad",
       "baches",
       "semaforo",
-      "transito"
+      "transito",
+      "street",
+      "pothole",
+      "traffic",
+      "sidewalk",
+      "transportation"
     ],
-    "question": "Necesitamos un cruce o semáforo más seguro.",
+    "question": "We need a safer crossing or traffic signal.",
     "aliases": [
       "solicitar semaforo",
-      "cruce peligroso"
+      "cruce peligroso",
+      "Necesitamos un cruce o semáforo más seguro.",
+      "safer crossing",
+      "request a traffic signal"
     ],
     "document": {
       "material": "faq-05-05",
-      "title": "Necesitamos un cruce o semáforo más seguro.",
+      "title": "We need a safer crossing or traffic signal.",
       "sourceUrl": "https://www.nyc.gov/html/dot/html/contact/contact-form.shtml",
-      "guidance": "Puedes enviar una solicitud a DOT describiendo la intersección y el problema observado. La solicitud permite evaluar la necesidad; no significa que la instalación esté aprobada.",
+      "guidance": "You can send DOT a request describing the intersection and the problem you observed. A request allows the need to be assessed; it does not mean installation has been approved.",
       "recipient": "NYC DOT",
       "contactUrl": "https://www.nyc.gov/html/dot/html/contact/contact-form.shtml",
       "reviewBy": "2027-02-08"
@@ -651,23 +838,30 @@
   {
     "id": "faq-06-01",
     "topicNumber": 6,
-    "topic": "Salud",
+    "topic": "Health",
     "keywords": [
       "salud",
       "seguro medico",
       "salud mental",
-      "crisis emocional"
+      "crisis emocional",
+      "health",
+      "insurance",
+      "medical",
+      "mental health"
     ],
-    "question": "No tengo seguro médico. ¿Hay alguna opción?",
+    "question": "I do not have health insurance. Are there any options?",
     "aliases": [
       "no tengo seguro medico",
-      "medico sin seguro"
+      "medico sin seguro",
+      "No tengo seguro médico. ¿Hay alguna opción?",
+      "no health insurance",
+      "i have no health insurance"
     ],
     "document": {
       "material": "faq-06-01",
-      "title": "No tengo seguro médico. ¿Hay alguna opción?",
+      "title": "I do not have health insurance. Are there any options?",
       "sourceUrl": "https://www.nyccare.nyc/faq/",
-      "guidance": "Consulta NYC Care, programa de acceso a servicios de NYC Health + Hospitals para personas que no califican para un seguro o no pueden pagarlo. El programa evalúa si calificas. NYC Care no es un seguro médico.",
+      "guidance": "Look into NYC Care, a NYC Health + Hospitals health care access program for people who do not qualify for insurance or cannot afford it. The program assesses whether you qualify. NYC Care is not health insurance.",
       "recipient": "NYC Health / NYC Care",
       "contactUrl": "https://www.nyccare.nyc/faq/",
       "reviewBy": "2027-02-08"
@@ -676,23 +870,30 @@
   {
     "id": "faq-06-02",
     "topicNumber": 6,
-    "topic": "Salud",
+    "topic": "Health",
     "keywords": [
       "salud",
       "seguro medico",
       "salud mental",
-      "crisis emocional"
+      "crisis emocional",
+      "health",
+      "insurance",
+      "medical",
+      "mental health"
     ],
-    "question": "¿La atención con NYC Care siempre es gratuita?",
+    "question": "Is care through NYC Care always free?",
     "aliases": [
       "cuanto cuesta nyc care",
-      "costo nyc care"
+      "costo nyc care",
+      "¿La atención con NYC Care siempre es gratuita?",
+      "nyc care costs",
+      "is nyc care free"
     ],
     "document": {
       "material": "faq-06-02",
-      "title": "¿La atención con NYC Care siempre es gratuita?",
+      "title": "Is care through NYC Care always free?",
       "sourceUrl": "https://www.nyccare.nyc/faq/",
-      "guidance": "Los cargos se determinan según ingresos y tamaño familiar, y pueden comenzar en cero. NYC Care no tiene cuotas de afiliación ni primas mensuales. Consulta los costos aplicables a tu situación con el programa.",
+      "guidance": "Charges are based on income and family size and may start at zero. NYC Care has no membership fees or monthly premiums. Ask the program about the costs applicable to your situation.",
       "recipient": "NYC Health / NYC Care",
       "contactUrl": "https://www.nyccare.nyc/faq/",
       "reviewBy": "2027-02-08"
@@ -701,23 +902,30 @@
   {
     "id": "faq-06-03",
     "topicNumber": 6,
-    "topic": "Salud",
+    "topic": "Health",
     "keywords": [
       "salud",
       "seguro medico",
       "salud mental",
-      "crisis emocional"
+      "crisis emocional",
+      "health",
+      "insurance",
+      "medical",
+      "mental health"
     ],
-    "question": "No hablo inglés. ¿Puedo recibir atención médica?",
+    "question": "I do not speak English. Can I receive medical care?",
     "aliases": [
       "interprete medico",
-      "atencion medica en español"
+      "atencion medica en español",
+      "No hablo inglés. ¿Puedo recibir atención médica?",
+      "medical interpreter",
+      "health care interpretation"
     ],
     "document": {
       "material": "faq-06-03",
-      "title": "No hablo inglés. ¿Puedo recibir atención médica?",
+      "title": "I do not speak English. Can I receive medical care?",
       "sourceUrl": "https://www.nyccare.nyc/faq/",
-      "guidance": "Solicita interpretación al comunicarte con el centro de atención. NYC Care ofrece acceso lingüístico para ayudarte a explicar tus necesidades y comprender las indicaciones.",
+      "guidance": "Request interpretation when contacting the care center. NYC Care offers language access to help you explain your needs and understand instructions.",
       "recipient": "NYC Health / NYC Care",
       "contactUrl": "https://www.nyccare.nyc/faq/",
       "reviewBy": "2027-02-08"
@@ -726,23 +934,30 @@
   {
     "id": "faq-06-04",
     "topicNumber": 6,
-    "topic": "Salud",
+    "topic": "Health",
     "keywords": [
       "salud",
       "seguro medico",
       "salud mental",
-      "crisis emocional"
+      "crisis emocional",
+      "health",
+      "insurance",
+      "medical",
+      "mental health"
     ],
-    "question": "Estoy pasando una crisis emocional y necesito hablar con alguien.",
+    "question": "I am in an emotional crisis and need someone to talk to.",
     "aliases": [
       "necesito ayuda emocional",
-      "crisis emocional"
+      "crisis emocional",
+      "Estoy pasando una crisis emocional y necesito hablar con alguien.",
+      "emotional crisis",
+      "i need mental health support"
     ],
     "document": {
       "material": "faq-06-04",
-      "title": "Estoy pasando una crisis emocional y necesito hablar con alguien.",
+      "title": "I am in an emotional crisis and need someone to talk to.",
       "sourceUrl": "https://www.nyc.gov/site/doh/health/health-topics/988.page",
-      "guidance": "Puedes llamar o escribir al 988 para apoyo confidencial de salud mental las 24 horas. Hay atención en español y no necesitas seguro médico. Si existe peligro inmediato para la vida o una emergencia médica, llama al 911; este chat no contacta emergencias.",
+      "guidance": "You can call or text 988 for confidential mental health support, 24 hours a day. Spanish-language support is available and health insurance is not required. If there is immediate danger to life or a medical emergency, call 911; this chat does not contact emergency services.",
       "recipient": "NYC Health / NYC Care",
       "contactUrl": "https://www.nyc.gov/site/doh/health/health-topics/988.page",
       "reviewBy": "2027-02-08"
@@ -751,22 +966,28 @@
   {
     "id": "faq-06-05",
     "topicNumber": 6,
-    "topic": "Salud",
+    "topic": "Health",
     "keywords": [
       "salud",
       "seguro medico",
       "salud mental",
-      "crisis emocional"
+      "crisis emocional",
+      "health",
+      "insurance",
+      "medical",
+      "mental health"
     ],
-    "question": "¿Uso 988 o 911?",
+    "question": "Should I use 988 or 911?",
     "aliases": [
-      "988 o 911"
+      "988 o 911",
+      "¿Uso 988 o 911?",
+      "988 or 911"
     ],
     "document": {
       "material": "faq-06-05",
-      "title": "¿Uso 988 o 911?",
+      "title": "Should I use 988 or 911?",
       "sourceUrl": "https://www.nyc.gov/assets/doh/downloads/pdf/em/need-help-call.pdf",
-      "guidance": "El 988 ofrece apoyo en crisis emocionales y orientación de salud mental. Si existe peligro inmediato para la vida o una emergencia médica, llama al 911. Este chat no sustituye ni contacta servicios de emergencia.",
+      "guidance": "988 offers support for emotional crises and mental health guidance. If there is immediate danger to life or a medical emergency, call 911. This chat neither replaces nor contacts emergency services.",
       "recipient": "NYC Health / NYC Care",
       "contactUrl": "https://www.nyc.gov/assets/doh/downloads/pdf/em/need-help-call.pdf",
       "reviewBy": "2027-02-08"
@@ -775,24 +996,30 @@
   {
     "id": "faq-07-01",
     "topicNumber": 7,
-    "topic": "Alimentación",
+    "topic": "Food assistance",
     "keywords": [
       "alimentacion",
       "comida",
       "alimentos",
       "hambre",
-      "snap"
+      "snap",
+      "food",
+      "pantry",
+      "hunger"
     ],
-    "question": "Hoy no tengo comida para mi familia.",
+    "question": "I have no food for my family today.",
     "aliases": [
       "no tengo comida",
-      "no tenemos que comer"
+      "no tenemos que comer",
+      "Hoy no tengo comida para mi familia.",
+      "i have no food",
+      "no food today"
     ],
     "document": {
       "material": "faq-07-01",
-      "title": "Hoy no tengo comida para mi familia.",
+      "title": "I have no food for my family today.",
       "sourceUrl": "https://www.nyc.gov/GetFood",
-      "guidance": "Busca una despensa o comedor comunitario en Food Help NYC, o llama al 311 para localizar ayuda cercana. Confirma el horario antes de desplazarte.",
+      "guidance": "Find a food pantry or community kitchen through Food Help NYC, or call 311 to locate nearby assistance. Confirm opening hours before traveling.",
       "recipient": "HRA",
       "contactUrl": "https://www.nyc.gov/GetFood",
       "reviewBy": "2027-02-08"
@@ -801,24 +1028,29 @@
   {
     "id": "faq-07-02",
     "topicNumber": 7,
-    "topic": "Alimentación",
+    "topic": "Food assistance",
     "keywords": [
       "alimentacion",
       "comida",
       "alimentos",
       "hambre",
-      "snap"
+      "snap",
+      "food",
+      "pantry",
+      "hunger"
     ],
-    "question": "¿Dónde encuentro una despensa en Queens?",
+    "question": "Where can I find a food pantry in Queens?",
     "aliases": [
       "despensa en queens",
-      "banco de alimentos"
+      "banco de alimentos",
+      "¿Dónde encuentro una despensa en Queens?",
+      "food pantry in queens"
     ],
     "document": {
       "material": "faq-07-02",
-      "title": "¿Dónde encuentro una despensa en Queens?",
+      "title": "Where can I find a food pantry in Queens?",
       "sourceUrl": "https://www.nyc.gov/GetFood",
-      "guidance": "Consulta el mapa oficial Food Help NYC para localizar servicios cerca de tu dirección. Revisa la información del establecimiento y confirma sus condiciones de atención.",
+      "guidance": "Use the official Food Help NYC map to find services near your address. Check the provider information and confirm its service requirements.",
       "recipient": "HRA",
       "contactUrl": "https://www.nyc.gov/GetFood",
       "reviewBy": "2027-02-08"
@@ -827,24 +1059,30 @@
   {
     "id": "faq-07-03",
     "topicNumber": 7,
-    "topic": "Alimentación",
+    "topic": "Food assistance",
     "keywords": [
       "alimentacion",
       "comida",
       "alimentos",
       "hambre",
-      "snap"
+      "snap",
+      "food",
+      "pantry",
+      "hunger"
     ],
-    "question": "No tengo cocina. ¿Dónde consigo comida preparada?",
+    "question": "I do not have a kitchen. Where can I get prepared food?",
     "aliases": [
       "comida preparada gratis",
-      "no tengo cocina"
+      "no tengo cocina",
+      "No tengo cocina. ¿Dónde consigo comida preparada?",
+      "prepared meals",
+      "no kitchen"
     ],
     "document": {
       "material": "faq-07-03",
-      "title": "No tengo cocina. ¿Dónde consigo comida preparada?",
+      "title": "I do not have a kitchen. Where can I get prepared food?",
       "sourceUrl": "https://www.nyc.gov/GetFood",
-      "guidance": "Busca un comedor comunitario, que ofrece comida preparada. Las despensas entregan principalmente alimentos para cocinar en casa. El 311 puede ayudarte a encontrar una opción cercana.",
+      "guidance": "Look for a community kitchen, which provides prepared meals. Food pantries mainly provide groceries to cook at home. 311 can help you find a nearby option.",
       "recipient": "HRA",
       "contactUrl": "https://www.nyc.gov/GetFood",
       "reviewBy": "2027-02-08"
@@ -853,24 +1091,30 @@
   {
     "id": "faq-07-04",
     "topicNumber": 7,
-    "topic": "Alimentación",
+    "topic": "Food assistance",
     "keywords": [
       "alimentacion",
       "comida",
       "alimentos",
       "hambre",
-      "snap"
+      "snap",
+      "food",
+      "pantry",
+      "hunger"
     ],
-    "question": "Necesito ayuda constante para comprar alimentos.",
+    "question": "I need ongoing help buying food.",
     "aliases": [
       "solicitar snap",
-      "ayuda para comprar comida"
+      "ayuda para comprar comida",
+      "Necesito ayuda constante para comprar alimentos.",
+      "help buying food",
+      "apply for snap"
     ],
     "document": {
       "material": "faq-07-04",
-      "title": "Necesito ayuda constante para comprar alimentos.",
+      "title": "I need ongoing help buying food.",
       "sourceUrl": "https://www.nyc.gov/main/services/snap-benefits",
-      "guidance": "Consulta SNAP y presenta la solicitud por ACCESS HRA. La agencia evalúa tu elegibilidad y el beneficio que corresponda; el bot no puede confirmarlos.",
+      "guidance": "Look into SNAP and apply through ACCESS HRA. The agency assesses your eligibility and benefit amount; the bot cannot confirm them.",
       "recipient": "HRA",
       "contactUrl": "https://www.nyc.gov/main/services/snap-benefits",
       "reviewBy": "2027-02-08"
@@ -879,23 +1123,28 @@
   {
     "id": "faq-07-05",
     "topicNumber": 7,
-    "topic": "Alimentación",
+    "topic": "Food assistance",
     "keywords": [
       "alimentacion",
       "comida",
       "alimentos",
       "hambre",
-      "snap"
+      "snap",
+      "food",
+      "pantry",
+      "hunger"
     ],
-    "question": "No califico para SNAP. ¿Todavía puedo buscar comida?",
+    "question": "I do not qualify for SNAP. Can I still get food assistance?",
     "aliases": [
-      "no califico para snap"
+      "no califico para snap",
+      "No califico para SNAP. ¿Todavía puedo buscar comida?",
+      "not eligible for snap"
     ],
     "document": {
       "material": "faq-07-05",
-      "title": "No califico para SNAP. ¿Todavía puedo buscar comida?",
+      "title": "I do not qualify for SNAP. Can I still get food assistance?",
       "sourceUrl": "https://www.nyc.gov/main/services/snap-benefits",
-      "guidance": "Sí. Puedes consultar otros recursos, como despensas y comedores comunitarios. Revisa las opciones disponibles y los requisitos de cada proveedor.",
+      "guidance": "Yes. You can explore other resources such as food pantries and community kitchens. Check available options and each provider's requirements.",
       "recipient": "HRA",
       "contactUrl": "https://www.nyc.gov/main/services/snap-benefits",
       "reviewBy": "2027-02-08"
@@ -904,25 +1153,34 @@
   {
     "id": "faq-08-01",
     "topicNumber": 8,
-    "topic": "Empleo",
+    "topic": "Employment",
     "keywords": [
       "empleo",
       "trabajo",
       "desempleo",
       "curriculum",
-      "capacitacion"
+      "capacitacion",
+      "employment",
+      "work",
+      "job",
+      "resume",
+      "training"
     ],
-    "question": "Estoy buscando trabajo y no sé por dónde empezar.",
+    "question": "I am looking for work and do not know where to start.",
     "aliases": [
       "busco trabajo",
       "estoy desempleado",
-      "necesito trabajo"
+      "necesito trabajo",
+      "Estoy buscando trabajo y no sé por dónde empezar.",
+      "i am looking for work",
+      "i need a job",
+      "find a job"
     ],
     "document": {
       "material": "faq-08-01",
-      "title": "Estoy buscando trabajo y no sé por dónde empezar.",
+      "title": "I am looking for work and do not know where to start.",
       "sourceUrl": "https://access.nyc.gov/programs/workforce-1/",
-      "guidance": "Workforce1 ofrece orientación gratuita para buscar empleo, prepararte y conectarte con oportunidades. Puedes registrarte en línea o consultar un centro. Revisa sus requisitos de elegibilidad.",
+      "guidance": "Workforce1 offers free guidance to help you look for work, prepare and connect with opportunities. You can register online or contact a center. Check its eligibility requirements.",
       "recipient": "SBS / Workforce1",
       "contactUrl": "https://access.nyc.gov/programs/workforce-1/",
       "reviewBy": "2027-02-08"
@@ -931,24 +1189,32 @@
   {
     "id": "faq-08-02",
     "topicNumber": 8,
-    "topic": "Empleo",
+    "topic": "Employment",
     "keywords": [
       "empleo",
       "trabajo",
       "desempleo",
       "curriculum",
-      "capacitacion"
+      "capacitacion",
+      "employment",
+      "work",
+      "job",
+      "resume",
+      "training"
     ],
-    "question": "No tengo currículum. ¿Me ayudan a hacerlo?",
+    "question": "I do not have a resume. Can someone help me make one?",
     "aliases": [
       "hacer curriculum",
-      "ayuda con curriculum"
+      "ayuda con curriculum",
+      "No tengo currículum. ¿Me ayudan a hacerlo?",
+      "resume help",
+      "i need a resume"
     ],
     "document": {
       "material": "faq-08-02",
-      "title": "No tengo currículum. ¿Me ayudan a hacerlo?",
+      "title": "I do not have a resume. Can someone help me make one?",
       "sourceUrl": "https://www.nyc.gov/site/sbs/careers/wf1-career-centers.page",
-      "guidance": "Workforce1 ofrece ayuda para preparar currículums, cartas de presentación y entrevistas. Solicita orientación para organizar tu experiencia y habilidades.",
+      "guidance": "Workforce1 offers help with resumes, cover letters and interviews. Ask for guidance on organizing your experience and skills.",
       "recipient": "SBS / Workforce1",
       "contactUrl": "https://www.nyc.gov/site/sbs/careers/wf1-career-centers.page",
       "reviewBy": "2027-02-08"
@@ -957,24 +1223,32 @@
   {
     "id": "faq-08-03",
     "topicNumber": 8,
-    "topic": "Empleo",
+    "topic": "Employment",
     "keywords": [
       "empleo",
       "trabajo",
       "desempleo",
       "curriculum",
-      "capacitacion"
+      "capacitacion",
+      "employment",
+      "work",
+      "job",
+      "resume",
+      "training"
     ],
-    "question": "¿Puedo capacitarme para cambiar de oficio?",
+    "question": "Can I train for a different occupation?",
     "aliases": [
       "cambiar de oficio",
-      "capacitacion laboral"
+      "capacitacion laboral",
+      "¿Puedo capacitarme para cambiar de oficio?",
+      "job training",
+      "career change"
     ],
     "document": {
       "material": "faq-08-03",
-      "title": "¿Puedo capacitarme para cambiar de oficio?",
+      "title": "Can I train for a different occupation?",
       "sourceUrl": "https://access.nyc.gov/programs/workforce-1/",
-      "guidance": "Workforce1 conecta con oportunidades de formación. Consulta programas y requisitos disponibles; recibir orientación no garantiza una plaza ni un empleo.",
+      "guidance": "Workforce1 connects people with training opportunities. Ask about available programs and requirements; receiving guidance does not guarantee a training place or a job.",
       "recipient": "SBS / Workforce1",
       "contactUrl": "https://access.nyc.gov/programs/workforce-1/",
       "reviewBy": "2027-02-08"
@@ -983,23 +1257,30 @@
   {
     "id": "faq-08-04",
     "topicNumber": 8,
-    "topic": "Empleo",
+    "topic": "Employment",
     "keywords": [
       "empleo",
       "trabajo",
       "desempleo",
       "curriculum",
-      "capacitacion"
+      "capacitacion",
+      "employment",
+      "work",
+      "job",
+      "resume",
+      "training"
     ],
-    "question": "¿Quién puede usar Workforce1?",
+    "question": "Who can use Workforce1?",
     "aliases": [
-      "requisitos workforce1"
+      "requisitos workforce1",
+      "¿Quién puede usar Workforce1?",
+      "workforce1 eligibility"
     ],
     "document": {
       "material": "faq-08-04",
-      "title": "¿Quién puede usar Workforce1?",
+      "title": "Who can use Workforce1?",
       "sourceUrl": "https://access.nyc.gov/programs/workforce-1/",
-      "guidance": "Los servicios están dirigidos a residentes de Nueva York de 18 años o más con autorización para trabajar en Estados Unidos. Algunos centros ofrecen apoyos especializados.",
+      "guidance": "Services are for New York residents aged 18 or older who are authorized to work in the United States. Some centers offer specialized support.",
       "recipient": "SBS / Workforce1",
       "contactUrl": "https://access.nyc.gov/programs/workforce-1/",
       "reviewBy": "2027-02-08"
@@ -1008,23 +1289,30 @@
   {
     "id": "faq-08-05",
     "topicNumber": 8,
-    "topic": "Empleo",
+    "topic": "Employment",
     "keywords": [
       "empleo",
       "trabajo",
       "desempleo",
       "curriculum",
-      "capacitacion"
+      "capacitacion",
+      "employment",
+      "work",
+      "job",
+      "resume",
+      "training"
     ],
-    "question": "¿Hay centros de empleo en Queens?",
+    "question": "Are there employment centers in Queens?",
     "aliases": [
-      "centros workforce1 en queens"
+      "centros workforce1 en queens",
+      "¿Hay centros de empleo en Queens?",
+      "workforce1 centers in queens"
     ],
     "document": {
       "material": "faq-08-05",
-      "title": "¿Hay centros de empleo en Queens?",
+      "title": "Are there employment centers in Queens?",
       "sourceUrl": "https://www.nyc.gov/site/sbs/careers/wf1-career-centers.page",
-      "guidance": "Hay centros Workforce1 en zonas como Jamaica, Flushing, Far Rockaway y Long Island City. Consulta el directorio oficial para verificar ubicación y servicios antes de acudir.",
+      "guidance": "There are Workforce1 centers in areas such as Jamaica, Flushing, Far Rockaway and Long Island City. Check the official directory to confirm locations and services before visiting.",
       "recipient": "SBS / Workforce1",
       "contactUrl": "https://www.nyc.gov/site/sbs/careers/wf1-career-centers.page",
       "reviewBy": "2027-02-08"
@@ -1033,24 +1321,32 @@
   {
     "id": "faq-09-01",
     "topicNumber": 9,
-    "topic": "Educación y jóvenes",
+    "topic": "Education and youth",
     "keywords": [
       "educacion",
       "escuela",
       "jovenes",
       "inscripcion escolar",
-      "acoso escolar"
+      "acoso escolar",
+      "education",
+      "school",
+      "youth",
+      "enrollment",
+      "bullying"
     ],
-    "question": "Llegamos a Queens y necesito inscribir a mi hijo.",
+    "question": "We moved to Queens and I need to enroll my child in school.",
     "aliases": [
       "inscribir a mi hijo",
-      "inscripcion en escuela"
+      "inscripcion en escuela",
+      "Llegamos a Queens y necesito inscribir a mi hijo.",
+      "enroll my child",
+      "school enrollment"
     ],
     "document": {
       "material": "faq-09-01",
-      "title": "Llegamos a Queens y necesito inscribir a mi hijo.",
+      "title": "We moved to Queens and I need to enroll my child in school.",
       "sourceUrl": "https://www.schools.nyc.gov/enrollment/enrollment-help/family-welcome-centers",
-      "guidance": "Si tu hijo tiene una escuela zonificada, contacta directamente con ella. Para situaciones específicas de inscripción, un Family Welcome Center puede orientarte. Consulta los documentos y el procedimiento oficial.",
+      "guidance": "If your child has a zoned school, contact it directly. A Family Welcome Center can help with specific enrollment situations. Check the required documents and official procedure.",
       "recipient": "NYC Public Schools / DYCD",
       "contactUrl": "https://www.schools.nyc.gov/enrollment/enrollment-help/family-welcome-centers",
       "reviewBy": "2027-02-08"
@@ -1059,24 +1355,32 @@
   {
     "id": "faq-09-02",
     "topicNumber": 9,
-    "topic": "Educación y jóvenes",
+    "topic": "Education and youth",
     "keywords": [
       "educacion",
       "escuela",
       "jovenes",
       "inscripcion escolar",
-      "acoso escolar"
+      "acoso escolar",
+      "education",
+      "school",
+      "youth",
+      "enrollment",
+      "bullying"
     ],
-    "question": "Necesito cambiar a mi hijo de escuela.",
+    "question": "I need to transfer my child to another school.",
     "aliases": [
       "cambiar de escuela",
-      "traslado escolar"
+      "traslado escolar",
+      "Necesito cambiar a mi hijo de escuela.",
+      "school transfer",
+      "change schools"
     ],
     "document": {
       "material": "faq-09-02",
-      "title": "Necesito cambiar a mi hijo de escuela.",
+      "title": "I need to transfer my child to another school.",
       "sourceUrl": "https://www.schools.nyc.gov/enrollment/enrollment-help/family-welcome-centers",
-      "guidance": "Consulta con un Family Welcome Center sobre opciones de traslado. Explica el motivo y la situación escolar; el centro puede orientarte sobre el procedimiento aplicable.",
+      "guidance": "Ask a Family Welcome Center about transfer options. Explain the reason and school situation; the center can guide you through the applicable procedure.",
       "recipient": "NYC Public Schools / DYCD",
       "contactUrl": "https://www.schools.nyc.gov/enrollment/enrollment-help/family-welcome-centers",
       "reviewBy": "2027-02-08"
@@ -1085,24 +1389,32 @@
   {
     "id": "faq-09-03",
     "topicNumber": 9,
-    "topic": "Educación y jóvenes",
+    "topic": "Education and youth",
     "keywords": [
       "educacion",
       "escuela",
       "jovenes",
       "inscripcion escolar",
-      "acoso escolar"
+      "acoso escolar",
+      "education",
+      "school",
+      "youth",
+      "enrollment",
+      "bullying"
     ],
-    "question": "No entiendo las reuniones o documentos de la escuela.",
+    "question": "I do not understand school meetings or documents.",
     "aliases": [
       "interprete en escuela",
-      "traduccion escolar"
+      "traduccion escolar",
+      "No entiendo las reuniones o documentos de la escuela.",
+      "school interpreter",
+      "school translation"
     ],
     "document": {
       "material": "faq-09-03",
-      "title": "No entiendo las reuniones o documentos de la escuela.",
+      "title": "I do not understand school meetings or documents.",
       "sourceUrl": "https://www.schools.nyc.gov/school-life/school-environment/hello",
-      "guidance": "Solicita interpretación o traducción a la escuela. NYC Public Schools proporciona estos servicios sin costo para las familias y dispone de un canal de ayuda si no los recibes.",
+      "guidance": "Request interpretation or translation from the school. NYC Public Schools provides these services to families at no cost and has a help channel if you do not receive them.",
       "recipient": "NYC Public Schools / DYCD",
       "contactUrl": "https://www.schools.nyc.gov/school-life/school-environment/hello",
       "reviewBy": "2027-02-08"
@@ -1111,24 +1423,32 @@
   {
     "id": "faq-09-04",
     "topicNumber": 9,
-    "topic": "Educación y jóvenes",
+    "topic": "Education and youth",
     "keywords": [
       "educacion",
       "escuela",
       "jovenes",
       "inscripcion escolar",
-      "acoso escolar"
+      "acoso escolar",
+      "education",
+      "school",
+      "youth",
+      "enrollment",
+      "bullying"
     ],
-    "question": "Mi hijo está sufriendo acoso escolar.",
+    "question": "My child is being bullied at school.",
     "aliases": [
       "mi hijo sufre bullying",
-      "bullying en escuela"
+      "bullying en escuela",
+      "Mi hijo está sufriendo acoso escolar.",
+      "my child is being bullied",
+      "school bullying"
     ],
     "document": {
       "material": "faq-09-04",
-      "title": "Mi hijo está sufriendo acoso escolar.",
+      "title": "My child is being bullied at school.",
       "sourceUrl": "https://www.schools.nyc.gov/get-help",
-      "guidance": "Comunica la situación al personal escolar y utiliza los canales oficiales de reporte de acoso, intimidación o discriminación. El coordinador de padres puede ayudarte a identificar a quién acudir. Ante peligro inmediato, llama al 911.",
+      "guidance": "Inform school staff and use the official channels for reporting bullying, intimidation or discrimination. The parent coordinator can help you identify whom to contact. If there is immediate danger, call 911.",
       "recipient": "NYC Public Schools / DYCD",
       "contactUrl": "https://www.schools.nyc.gov/get-help",
       "reviewBy": "2027-02-08"
@@ -1137,24 +1457,32 @@
   {
     "id": "faq-09-05",
     "topicNumber": 9,
-    "topic": "Educación y jóvenes",
+    "topic": "Education and youth",
     "keywords": [
       "educacion",
       "escuela",
       "jovenes",
       "inscripcion escolar",
-      "acoso escolar"
+      "acoso escolar",
+      "education",
+      "school",
+      "youth",
+      "enrollment",
+      "bullying"
     ],
-    "question": "Necesito actividades gratuitas después de clases.",
+    "question": "I need free after-school activities.",
     "aliases": [
       "actividades despues de clases",
-      "programas extraescolares"
+      "programas extraescolares",
+      "Necesito actividades gratuitas después de clases.",
+      "after school activities",
+      "free after school programs"
     ],
     "document": {
       "material": "faq-09-05",
-      "title": "Necesito actividades gratuitas después de clases.",
+      "title": "I need free after-school activities.",
       "sourceUrl": "https://access.nyc.gov/programs/comprehensive-after-school-system-of-nyc/",
-      "guidance": "Consulta programas como COMPASS en Discover DYCD. Revisa edades, ubicación y disponibilidad; la inscripción depende del programa y sus cupos.",
+      "guidance": "Look into programs such as COMPASS through Discover DYCD. Check ages, location and availability; enrollment depends on the program and available places.",
       "recipient": "NYC Public Schools / DYCD",
       "contactUrl": "https://access.nyc.gov/programs/comprehensive-after-school-system-of-nyc/",
       "reviewBy": "2027-02-08"
@@ -1163,22 +1491,28 @@
   {
     "id": "faq-10-01",
     "topicNumber": 10,
-    "topic": "Parques y espacios públicos",
+    "topic": "Parks and public spaces",
     "keywords": [
       "parques",
       "parque",
       "espacios publicos",
-      "arboles"
+      "arboles",
+      "park",
+      "parks",
+      "public spaces",
+      "trees"
     ],
-    "question": "Los juegos del parque están rotos.",
+    "question": "The playground equipment is broken.",
     "aliases": [
-      "juegos del parque rotos"
+      "juegos del parque rotos",
+      "Los juegos del parque están rotos.",
+      "broken playground equipment"
     ],
     "document": {
       "material": "faq-10-01",
-      "title": "Los juegos del parque están rotos.",
+      "title": "The playground equipment is broken.",
       "sourceUrl": "https://portal.311.nyc.gov/article/?kanumber=KA-01060",
-      "guidance": "Presenta una queja de mantenimiento al 311. Indica el parque, la zona de juegos y el equipo dañado para facilitar su ubicación.",
+      "guidance": "File a maintenance complaint with 311. Identify the park, play area and damaged equipment to help locate it.",
       "recipient": "NYC Parks / NYC311",
       "contactUrl": "https://portal.311.nyc.gov/article/?kanumber=KA-01060",
       "reviewBy": "2027-02-08"
@@ -1187,23 +1521,30 @@
   {
     "id": "faq-10-02",
     "topicNumber": 10,
-    "topic": "Parques y espacios públicos",
+    "topic": "Parks and public spaces",
     "keywords": [
       "parques",
       "parque",
       "espacios publicos",
-      "arboles"
+      "arboles",
+      "park",
+      "parks",
+      "public spaces",
+      "trees"
     ],
-    "question": "Hay basura o residuos peligrosos en el parque.",
+    "question": "There is trash or hazardous waste in the park.",
     "aliases": [
       "basura en el parque",
-      "residuos peligrosos en parque"
+      "residuos peligrosos en parque",
+      "Hay basura o residuos peligrosos en el parque.",
+      "trash in the park",
+      "hazardous waste in park"
     ],
     "document": {
       "material": "faq-10-02",
-      "title": "Hay basura o residuos peligrosos en el parque.",
+      "title": "There is trash or hazardous waste in the park.",
       "sourceUrl": "https://portal.311.nyc.gov/article/?kanumber=KA-01060",
-      "guidance": "Repórtalos mediante mantenimiento de parques. Describe el material y su ubicación; este canal incluye basura y residuos médicos. No manipules residuos peligrosos.",
+      "guidance": "Report it through park maintenance. Describe the material and its location; this channel includes trash and medical waste. Do not handle hazardous waste.",
       "recipient": "NYC Parks / NYC311",
       "contactUrl": "https://portal.311.nyc.gov/article/?kanumber=KA-01060",
       "reviewBy": "2027-02-08"
@@ -1212,23 +1553,30 @@
   {
     "id": "faq-10-03",
     "topicNumber": 10,
-    "topic": "Parques y espacios públicos",
+    "topic": "Parks and public spaces",
     "keywords": [
       "parques",
       "parque",
       "espacios publicos",
-      "arboles"
+      "arboles",
+      "park",
+      "parks",
+      "public spaces",
+      "trees"
     ],
-    "question": "La fuente de agua o las bancas del parque están dañadas.",
+    "question": "The park drinking fountain or benches are damaged.",
     "aliases": [
       "fuente de parque dañada",
-      "bancas dañadas"
+      "bancas dañadas",
+      "La fuente de agua o las bancas del parque están dañadas.",
+      "broken park fountain",
+      "damaged benches"
     ],
     "document": {
       "material": "faq-10-03",
-      "title": "La fuente de agua o las bancas del parque están dañadas.",
+      "title": "The park drinking fountain or benches are damaged.",
       "sourceUrl": "https://portal.311.nyc.gov/article/?kanumber=KA-01060",
-      "guidance": "Puedes reportar fuentes, bancas y otras instalaciones del parque al 311. Incluye un punto de referencia para distinguir el elemento afectado.",
+      "guidance": "You can report fountains, benches and other park facilities to 311. Include a landmark to identify the affected item.",
       "recipient": "NYC Parks / NYC311",
       "contactUrl": "https://portal.311.nyc.gov/article/?kanumber=KA-01060",
       "reviewBy": "2027-02-08"
@@ -1237,22 +1585,28 @@
   {
     "id": "faq-10-04",
     "topicNumber": 10,
-    "topic": "Parques y espacios públicos",
+    "topic": "Parks and public spaces",
     "keywords": [
       "parques",
       "parque",
       "espacios publicos",
-      "arboles"
+      "arboles",
+      "park",
+      "parks",
+      "public spaces",
+      "trees"
     ],
-    "question": "El parque está cerrado dentro de su horario habitual.",
+    "question": "The park is closed during its normal opening hours.",
     "aliases": [
-      "parque cerrado en su horario"
+      "parque cerrado en su horario",
+      "El parque está cerrado dentro de su horario habitual.",
+      "park closed during opening hours"
     ],
     "document": {
       "material": "faq-10-04",
-      "title": "El parque está cerrado dentro de su horario habitual.",
+      "title": "The park is closed during its normal opening hours.",
       "sourceUrl": "https://portal.311.nyc.gov/article/?kanumber=KA-01060",
-      "guidance": "Si no se trata de un cierre por obras, puedes reportar que la instalación está cerrada durante el horario publicado. Indica entrada, fecha y hora.",
+      "guidance": "If it is not a construction closure, you can report that the facility is closed during its published hours. Give the entrance, date and time.",
       "recipient": "NYC Parks / NYC311",
       "contactUrl": "https://portal.311.nyc.gov/article/?kanumber=KA-01060",
       "reviewBy": "2027-02-08"
@@ -1261,23 +1615,30 @@
   {
     "id": "faq-10-05",
     "topicNumber": 10,
-    "topic": "Parques y espacios públicos",
+    "topic": "Parks and public spaces",
     "keywords": [
       "parques",
       "parque",
       "espacios publicos",
-      "arboles"
+      "arboles",
+      "park",
+      "parks",
+      "public spaces",
+      "trees"
     ],
-    "question": "Cayó una rama o un árbol en un espacio público.",
+    "question": "A branch or tree has fallen in a public space.",
     "aliases": [
       "arbol caido",
-      "rama caida"
+      "rama caida",
+      "Cayó una rama o un árbol en un espacio público.",
+      "fallen tree",
+      "fallen branch"
     ],
     "document": {
       "material": "faq-10-05",
-      "title": "Cayó una rama o un árbol en un espacio público.",
+      "title": "A branch or tree has fallen in a public space.",
       "sourceUrl": "https://portal.311.nyc.gov/article/?kanumber=KA-02138",
-      "guidance": "Reporta árboles o ramas municipales caídos a NYC Parks mediante 311. Señala ubicación y qué bloquean. Los árboles privados siguen un procedimiento distinto. Si hay peligro inmediato para personas, llama al 911.",
+      "guidance": "Report fallen city-owned trees or branches to NYC Parks through 311. Give the location and what they are blocking. Private trees follow a different procedure. If people are in immediate danger, call 911.",
       "recipient": "NYC Parks / NYC311",
       "contactUrl": "https://portal.311.nyc.gov/article/?kanumber=KA-02138",
       "reviewBy": "2027-02-08"

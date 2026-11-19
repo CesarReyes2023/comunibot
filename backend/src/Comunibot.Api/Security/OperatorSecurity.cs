@@ -53,7 +53,7 @@ public static class OperatorSecurity
             if (!string.IsNullOrEmpty(localKey))
             {
                 if (Encoding.UTF8.GetByteCount(localKey) < 32)
-                    throw new InvalidOperationException("La clave de pruebas requiere Development y al menos 32 bytes.");
+                    throw new InvalidOperationException("The test key requires Development and at least 32 bytes.");
                 options.TokenValidationParameters.ValidIssuer = accounts!.Issuer;
                 options.TokenValidationParameters.ValidAudience = accounts!.Audience;
                 options.TokenValidationParameters.ValidAlgorithms = [SecurityAlgorithms.HmacSha256];
@@ -74,16 +74,16 @@ public static class OperatorSecurity
                     {
                         var values = context.Principal!.FindAll(claim).Select(c => c.Value).ToArray();
                         if (values.Length != 1 || string.IsNullOrWhiteSpace(values[0]) || values[0].Length > 256)
-                            context.Fail("Identidad del operador invÃƒÂ¡lida.");
+                            context.Fail("Invalid operator identity.");
                     }
                     if (accounts?.Hosted == true && !context.Principal!.HasClaim("local_account", "true"))
-                        context.Fail("Se requiere una cuenta persistente.");
+                        context.Fail("A persistent account is required.");
                     if (context.Principal!.HasClaim("local_account", "true"))
                     {
                         var subject = context.Principal.FindFirst("sub")?.Value;
                         if (accounts is null || subject is null || !await context.HttpContext.RequestServices
                             .GetRequiredService<ILocalAccounts>().IsEnabledAsync(subject, context.HttpContext.RequestAborted))
-                            context.Fail("Cuenta local no disponible.");
+                            context.Fail("Local account unavailable.");
                     }
                 }
             };

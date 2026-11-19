@@ -4,10 +4,10 @@ public static class CitizenConsent
 {
     public static string? Decide(string? state, string message) => message.Trim().ToLowerInvariant() switch
     {
-        "acepto datos" when state is "offered" => "accepted",
-        "rechazo datos" when state is "offered" or "accepted" => "declined",
-        "revoco datos" when state is "accepted" => "revoked",
-        "privacidad" => "offered",
+        "accept data" or "acepto datos" when state is "offered" => "accepted",
+        "decline data" or "rechazo datos" when state is "offered" or "accepted" => "declined",
+        "revoke data" or "revoco datos" when state is "accepted" => "revoked",
+        "privacy" or "privacidad" => "offered",
         _ => null
     };
 }

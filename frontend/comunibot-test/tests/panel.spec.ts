@@ -11,11 +11,13 @@ async function setup(page: Page) {
   await page.route('**/swagger/v1/swagger.json', route => route.fulfill({json: {paths: {}}}));
   await page.route('**/api/knowledge/questions', route => route.fulfill({json: []}));
   await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page).toHaveTitle('Comunibot · Operations dashboard');
 }
 async function login(page: Page, role = 'Administrator') {
-  await page.getByLabel('Token de acceso').fill(token(role));
-  await page.getByRole('button', {name: 'Entrar al panel'}).click();
-  await expect(page.getByRole('heading', {name: 'Resumen', exact: true})).toBeVisible();
+  await page.getByLabel('Access token').fill(token(role));
+  await page.getByRole('button', {name: 'Open dashboard'}).click();
+  await expect(page.getByRole('heading', {name: 'Overview', exact: true})).toBeVisible();
 }
 async function navigate(page: Page, name: string) {
   await page.getByRole('navigation').getByRole('button', {name, exact: true}).click();
@@ -31,18 +33,18 @@ test('source approval requires human confirmation and sends the reviewed version
     }
     await route.fulfill({json: route.request().url().includes(outboxId) ? entry : [entry]});
   });
-  await navigate(page, 'Fuentes');
-  await page.getByRole('button', {name: 'Cargar fuentes', exact: true}).click();
+  await navigate(page, 'Sources');
+  await page.getByRole('button', {name: 'Load sources', exact: true}).click();
   await page.getByRole('button', {name: 'Fuente de prueba · draft', exact: true}).click();
-  await expect(page.getByRole('button', {name: 'Aprobar fuente', exact: true})).toBeDisabled();
-  await page.getByLabel('He revisado la fuente, su vigencia, orientación y destinatario.').check();
-  await page.getByRole('button', {name: 'Aprobar fuente', exact: true}).click();
-  await expect(page.getByText('Fuente aprobada. Las respuestas nuevas pueden utilizarla mientras esté vigente.')).toBeVisible();
+  await expect(page.getByRole('button', {name: 'Approve source', exact: true})).toBeDisabled();
+  await page.getByLabel('I have reviewed the source, its validity, guidance and recipient.').check();
+  await page.getByRole('button', {name: 'Approve source', exact: true}).click();
+  await expect(page.getByText('Source approved. New responses may use it while it remains valid.')).toBeVisible();
 });
 
 test('draft review binds exact content and clears approval when conversation changes', async ({page}) => {
   await setup(page); await login(page);
-  const review = {messageSequence: 12, content: 'BORRADOR SINTÉTICO', contentHash: 'A'.repeat(64), state: 'pending', version: 0, isCurrent: true, evidenceAvailable: true, approvalEffective: false, canSend: false, approvalScope: 'local_operator_test'};
+  const review = {messageSequence: 12, content: 'DRAFT SINTÉTICO', contentHash: 'A'.repeat(64), state: 'pending', version: 0, isCurrent: true, evidenceAvailable: true, approvalEffective: false, canSend: false, approvalScope: 'local_operator_test'};
   await page.route(`**/api/conversations/${conversationId}/draft-review`, async route => {
     if (route.request().method() === 'POST') {
       expect(route.request().postDataJSON()).toEqual({messageSequence: 12, contentHash: 'A'.repeat(64), version: 0, decision: 'approved', confirmedLocalTest: true});
@@ -50,15 +52,15 @@ test('draft review binds exact content and clears approval when conversation cha
     }
     await route.fulfill({json: review});
   });
-  await navigate(page, 'Revisión de borradores');
-  await page.getByLabel('Conversación para revisar', {exact: true}).fill(conversationId);
-  await page.getByRole('button', {name: 'Cargar borrador para revisión'}).click();
-  await expect(page.getByRole('button', {name: 'Aprobar prueba local'})).toBeDisabled();
-  await page.getByLabel('Revisé el texto completo; confirmo que es una prueba local sin envío.').check();
-  await page.getByRole('button', {name: 'Aprobar prueba local'}).click();
-  await expect(page.getByText('Aprobación local vigente', {exact: false})).toBeVisible();
-  await page.getByLabel('Conversación para revisar', {exact: true}).fill(outboxId);
-  await expect(page.getByText('BORRADOR SINTÉTICO')).toHaveCount(0);
+  await navigate(page, 'Draft reviews');
+  await page.getByLabel('Conversation to review', {exact: true}).fill(conversationId);
+  await page.getByRole('button', {name: 'Load draft for review'}).click();
+  await expect(page.getByRole('button', {name: 'Approve local test'})).toBeDisabled();
+  await page.getByLabel('I reviewed the full text and confirm this is a local test without sending.').check();
+  await page.getByRole('button', {name: 'Approve local test'}).click();
+  await expect(page.getByText('Local approval valid', {exact: false})).toBeVisible();
+  await page.getByLabel('Conversation to review', {exact: true}).fill(outboxId);
+  await expect(page.getByText('DRAFT SINTÉTICO')).toHaveCount(0);
 });
 
 test('case tracking uses version and clears stale details on conflict', async ({page}) => {
@@ -71,13 +73,13 @@ test('case tracking uses version and clears stale details on conflict', async ({
     }
     await route.fulfill({json: entry});
   });
-  await navigate(page, 'Casos');
-  await page.getByLabel('Conversación del caso', {exact: true}).fill(conversationId);
-  await page.getByRole('button', {name: 'Crear caso del reporte confirmado'}).click();
-  await page.getByLabel('Estado del caso', {exact: true}).selectOption('in_progress');
-  await page.getByRole('button', {name: 'Guardar seguimiento'}).click();
-  await expect(page.getByRole('alert')).toContainText('Consulta el recurso');
-  await expect(page.getByRole('button', {name: 'Guardar seguimiento'})).toHaveCount(0);
+  await navigate(page, 'Cases');
+  await page.getByLabel('Case conversation', {exact: true}).fill(conversationId);
+  await page.getByRole('button', {name: 'Create case from confirmed report'}).click();
+  await page.getByLabel('Case status', {exact: true}).selectOption('in_progress');
+  await page.getByRole('button', {name: 'Save follow-up'}).click();
+  await expect(page.getByRole('alert')).toContainText('Reload the resource');
+  await expect(page.getByRole('button', {name: 'Save follow-up'})).toHaveCount(0);
 });
 
 test('local account signs in without pasting a token', async ({page}) => {
@@ -86,36 +88,36 @@ test('local account signs in without pasting a token', async ({page}) => {
     expect(route.request().postDataJSON()).toEqual({username: 'tester', password: 'synthetic-password'});
     await route.fulfill({json: {token: token()}});
   });
-  await page.getByLabel('Usuario', {exact: true}).fill('tester');
-  await page.getByLabel('Contraseña', {exact: true}).fill('synthetic-password');
-  await page.getByRole('button', {name: 'Iniciar sesión', exact: true}).click();
-  await expect(page.getByRole('heading', {name: 'Resumen', exact: true})).toBeVisible();
+  await page.getByLabel('Username', {exact: true}).fill('tester');
+  await page.getByLabel('Password', {exact: true}).fill('synthetic-password');
+  await page.getByRole('button', {name: 'Sign in', exact: true}).click();
+  await expect(page.getByRole('heading', {name: 'Overview', exact: true})).toBeVisible();
   expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0]);
 });
 
 test('login validates against API, keeps no credentials in browser storage, and logout clears workspace', async ({page}) => {
   await setup(page); await login(page);
   expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0]);
-  await page.getByRole('button', {name: 'Cerrar sesión'}).click();
-  await expect(page.getByLabel('Token de acceso')).toHaveValue('');
+  await page.getByRole('button', {name: 'Sign out'}).click();
+  await expect(page.getByLabel('Access token')).toHaveValue('');
   await expect(page.getByRole('navigation')).toHaveCount(0);
 });
 
 test('invalid signature and expired credentials cannot enter', async ({page}) => {
   await setup(page);
   await page.route('**/swagger/v1/swagger.json', route => route.fulfill({status: 401}));
-  await page.getByLabel('Token de acceso').fill(token());
-  await page.getByRole('button', {name: 'Entrar al panel'}).click();
-  await expect(page.getByRole('alert')).toContainText('credencial no es válida');
-  await page.getByLabel('Token de acceso').fill(token('Administrator', 1));
-  await page.getByRole('button', {name: 'Entrar al panel'}).click();
-  await expect(page.getByRole('alert')).toContainText('token vigente');
+  await page.getByLabel('Access token').fill(token());
+  await page.getByRole('button', {name: 'Open dashboard'}).click();
+  await expect(page.getByRole('alert')).toContainText('credential is invalid');
+  await page.getByLabel('Access token').fill(token('Administrator', 1));
+  await page.getByRole('button', {name: 'Open dashboard'}).click();
+  await expect(page.getByRole('alert')).toContainText('valid token');
 });
 
 test('operator navigation excludes administrative controls', async ({page}) => {
   await setup(page); await login(page, 'Operator');
-  await expect(page.getByRole('navigation').getByRole('button', {name: 'Operadores'})).toHaveCount(0);
-  await expect(page.getByRole('navigation').getByRole('button', {name: 'Asignaciones'})).toHaveCount(0);
+  await expect(page.getByRole('navigation').getByRole('button', {name: 'Operators'})).toHaveCount(0);
+  await expect(page.getByRole('navigation').getByRole('button', {name: 'Assignments'})).toHaveCount(0);
 });
 
 test('chat sends bearer token, persists returned ID and reloads ordered history', async ({page}) => {
@@ -126,12 +128,12 @@ test('chat sends bearer token, persists returned ID and reloads ordered history'
     await route.fulfill({json: {conversationId, response: 'Respuesta de prueba'}});
   });
   await page.route(`**/api/conversations/${conversationId}`, route => route.fulfill({json: {id: conversationId, messages: [{sequence: 1, role: 'citizen', content: 'No recogieron el reciclaje', createdAt: new Date().toISOString()}]}}));
-  await navigate(page, 'Conversaciones');
-  await page.getByLabel('Mensaje de prueba').fill('No recogieron el reciclaje');
-  await page.getByRole('button', {name: 'Enviar mensaje'}).click();
+  await navigate(page, 'Conversations');
+  await page.getByLabel('Test message').fill('No recogieron el reciclaje');
+  await page.getByRole('button', {name: 'Send message'}).click();
   await expect(page.getByText('Respuesta de prueba')).toBeVisible();
   await expect(page.locator('#history-id')).toHaveValue(conversationId);
-  await page.getByRole('button', {name: 'Cargar historial'}).click();
+  await page.getByRole('button', {name: 'Load history'}).click();
   await expect(page.getByRole('log')).toContainText('No recogieron el reciclaje');
   await expect(page.getByText('Respuesta de prueba')).toHaveCount(0);
 });
@@ -139,59 +141,59 @@ test('chat sends bearer token, persists returned ID and reloads ordered history'
 test('administrator registers an operator and removes an assignment through 204', async ({page}) => {
   await setup(page); await login(page);
   await page.route('**/api/operators/registration', route => route.fulfill({json: route.request().postDataJSON()}));
-  await navigate(page, 'Operadores');
-  await page.getByLabel('Identificador del operador (subject)').fill('operator-test');
-  await page.getByRole('button', {name: 'Registrar / habilitar'}).click();
-  await expect(page.getByText('Operador registrado y habilitado.')).toBeVisible();
-  await navigate(page, 'Asignaciones');
+  await navigate(page, 'Operators');
+  await page.getByLabel('Operator identifier (subject)').fill('operator-test');
+  await page.getByRole('button', {name: 'Register / enable'}).click();
+  await expect(page.getByText('Operator registered and enabled.')).toBeVisible();
+  await navigate(page, 'Assignments');
   await page.route(`**/api/conversations/${conversationId}/assignment`, route => {
     expect(route.request().postDataJSON()).toEqual({subject: null, issuer: null});
     return route.fulfill({status: 204});
   });
   await page.locator('#assign-id').fill(conversationId);
   page.once('dialog', dialog => dialog.accept());
-  await page.getByRole('button', {name: 'Retirar asignación'}).click();
-  await expect(page.getByText('Asignación retirada.')).toBeVisible();
+  await page.getByRole('button', {name: 'Remove assignment'}).click();
+  await expect(page.getByText('Assignment removed.')).toBeVisible();
 });
 
 test('outbox approvals remain unsent and cancellation is final', async ({page}) => {
   await setup(page); await login(page);
-  const entry = {id: outboxId, inboxId: conversationId, conversationId, body: 'Acuse fijo de prueba', state: 'pending_review'};
+  const entry = {id: outboxId, inboxId: conversationId, conversationId, body: 'Acknowledgement fijo de prueba', state: 'pending_review'};
   await page.route('**/api/whatsapp/outbox/**', route => {
     if (route.request().url().endsWith('/approve')) entry.state = 'approved';
     if (route.request().url().endsWith('/cancel')) entry.state = 'cancelled';
     return route.fulfill({json: entry});
   });
-  await navigate(page, 'Bandeja de salida');
-  await page.getByLabel('ID de acuse existente (outbox)').fill(outboxId);
-  await page.getByRole('button', {name: 'Consultar acuse'}).click();
-  await page.getByRole('button', {name: 'Aprobar acuse'}).click();
-  await expect(page.getByText('Aprobado · sin enviar')).toBeVisible();
+  await navigate(page, 'Outbox');
+  await page.getByLabel('Existing acknowledgement ID (outbox)').fill(outboxId);
+  await page.getByRole('button', {name: 'View acknowledgement'}).click();
+  await page.getByRole('button', {name: 'Approve acknowledgement'}).click();
+  await expect(page.getByText('Approved · not sent')).toBeVisible();
   page.once('dialog', dialog => dialog.accept());
-  await page.getByRole('button', {name: 'Cancelar acuse'}).click();
-  await expect(page.getByRole('button', {name: 'Aprobar acuse'})).toBeDisabled();
-  await expect(page.getByRole('button', {name: 'Cancelar acuse'})).toBeDisabled();
+  await page.getByRole('button', {name: 'Cancel acknowledgement'}).click();
+  await expect(page.getByRole('button', {name: 'Approve acknowledgement'})).toBeDisabled();
+  await expect(page.getByRole('button', {name: 'Cancel acknowledgement'})).toBeDisabled();
 });
 
 test('failed lookup clears old output and presents actionable error', async ({page}) => {
-  await setup(page); await login(page); await navigate(page, 'Conversaciones');
+  await setup(page); await login(page); await navigate(page, 'Conversations');
   await page.route('**/api/conversations/**', route => route.fulfill({status: 404}));
   await page.locator('#history-id').fill(conversationId);
-  await page.getByRole('button', {name: 'Cargar historial'}).click();
-  await expect(page.getByRole('alert')).toContainText('Recurso no disponible');
+  await page.getByRole('button', {name: 'Load history'}).click();
+  await expect(page.getByRole('alert')).toContainText('Resource unavailable');
 });
 
 test('an accepted dispatch is not shown as delivered and cannot be cancelled', async ({page}) => {
   await setup(page); await login(page);
   await page.route('**/api/whatsapp/outbox/**', route => route.fulfill({json: {
-    id: outboxId, inboxId: conversationId, conversationId, body: 'Acuse de prueba', state: 'accepted'
+    id: outboxId, inboxId: conversationId, conversationId, body: 'Acknowledgement de prueba', state: 'accepted'
   }}));
-  await navigate(page, 'Bandeja de salida');
-  await page.getByLabel('ID de acuse existente (outbox)').fill(outboxId);
-  await page.getByRole('button', {name: 'Consultar acuse'}).click();
-  await expect(page.getByText('Aceptado por Meta · entrega sin confirmar')).toBeVisible();
-  await expect(page.getByRole('button', {name: 'Aprobar acuse'})).toBeDisabled();
-  await expect(page.getByRole('button', {name: 'Cancelar acuse'})).toBeDisabled();
+  await navigate(page, 'Outbox');
+  await page.getByLabel('Existing acknowledgement ID (outbox)').fill(outboxId);
+  await page.getByRole('button', {name: 'View acknowledgement'}).click();
+  await expect(page.getByText('Accepted by Meta · delivery unconfirmed')).toBeVisible();
+  await expect(page.getByRole('button', {name: 'Approve acknowledgement'})).toBeDisabled();
+  await expect(page.getByRole('button', {name: 'Cancel acknowledgement'})).toBeDisabled();
 });
 
 test('mobile layout fits viewport and session expiry removes private content', async ({page}) => {
@@ -200,7 +202,7 @@ test('mobile layout fits viewport and session expiry removes private content', a
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
   await page.clock.install();
   await page.clock.fastForward(1801000);
-  await expect(page.getByLabel('Token de acceso')).toBeVisible();
+  await expect(page.getByLabel('Access token')).toBeVisible();
   await expect(page.getByRole('navigation')).toHaveCount(0);
 });
 
@@ -211,10 +213,10 @@ for (const [state, allowed] of Object.entries({open: ['open', 'in_progress'], in
       id: outboxId, conversationId, state, outcome: ['resolved','closed'].includes(state) ? 'collection_completed' : null,
       followUpAt: null, version: 1, snapshot: {material: 'basura', neighborhood: 'Astoria', intersection: 'Calle A y B', scheduledDate: '2026-01-15'}
     }}));
-    await navigate(page, 'Casos');
-    await page.getByLabel('Conversación del caso', {exact: true}).fill(conversationId);
-    await page.getByRole('button', {name: 'Consultar caso', exact: true}).click();
-    await expect(page.getByLabel('Estado del caso', {exact: true})).toHaveValue(state);
+    await navigate(page, 'Cases');
+    await page.getByLabel('Case conversation', {exact: true}).fill(conversationId);
+    await page.getByRole('button', {name: 'View case', exact: true}).click();
+    await expect(page.getByLabel('Case status', {exact: true})).toHaveValue(state);
     expect(await page.locator('#case-state option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value))).toEqual(allowed);
   });
 }
@@ -224,16 +226,16 @@ test('saved conversations paginate, open history, and remove stale entries after
   let denied=false;
   await page.route('**/api/conversations?*',route=>route.fulfill({json:route.request().url().includes('after=') ? [] : ids.map(id=>({id,createdAt:'2026-11-14T10:00:00Z',lastMessageAt:null,messageCount:2}))}));
   await page.route('**/api/conversations/'+ids[0],route=>denied ? route.fulfill({status:404}) : route.fulfill({json:{id:ids[0],messages:[{sequence:1,role:'assistant',content:'Historial sintético recuperado',createdAt:'2026-11-14T10:00:00Z'}]}}));
-  await navigate(page,'Conversaciones');
-  await page.getByRole('button',{name:'Actualizar conversaciones',exact:true}).click();
-  await page.getByRole('button',{name:'Abrir conversación '+ids[0],exact:true}).click();
+  await navigate(page,'Conversations');
+  await page.getByRole('button',{name:'Refresh conversations',exact:true}).click();
+  await page.getByRole('button',{name:'Open conversation '+ids[0],exact:true}).click();
   await expect(page.getByRole('log')).toContainText('Historial sintético recuperado');
-  await page.getByRole('button',{name:'Siguientes conversaciones',exact:true}).click();
-  await expect(page.getByText('No hay conversaciones disponibles en esta página.')).toBeVisible();
-  await page.getByRole('button',{name:'Actualizar conversaciones',exact:true}).click();
+  await page.getByRole('button',{name:'Next conversations',exact:true}).click();
+  await expect(page.getByText('No conversations available on this page.')).toBeVisible();
+  await page.getByRole('button',{name:'Refresh conversations',exact:true}).click();
   denied=true;
-  await page.getByRole('button',{name:'Abrir conversación '+ids[0],exact:true}).click();
-  await expect(page.getByRole('alert')).toContainText('Recurso no disponible');
+  await page.getByRole('button',{name:'Open conversation '+ids[0],exact:true}).click();
+  await expect(page.getByRole('alert')).toContainText('Resource unavailable');
   await expect(page.getByRole('log')).not.toContainText('Historial sintético recuperado');
-  await expect(page.getByRole('button',{name:'Abrir conversación '+ids[0],exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Open conversation '+ids[0],exact:true})).toHaveCount(0);
 });

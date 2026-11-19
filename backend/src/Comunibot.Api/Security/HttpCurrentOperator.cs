@@ -13,8 +13,8 @@ public sealed class HttpCurrentOperator(IHttpContextAccessor accessor) : ICurren
     {
         var user = accessor.HttpContext?.User;
         if (user?.Identity?.IsAuthenticated != true)
-            throw new InvalidOperationException("La operación requiere un operador autenticado.");
+            throw new InvalidOperationException("The operation requires an authenticated operator.");
         return user.FindFirst(name)?.Value
-            ?? throw new InvalidOperationException("Falta la identidad validada del operador.");
+            ?? throw new InvalidOperationException("The validated operator identity is missing.");
     }
 }

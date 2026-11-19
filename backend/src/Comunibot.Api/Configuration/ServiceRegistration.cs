@@ -23,7 +23,7 @@ public static class ServiceRegistration
         {
             if (guidedIntake && (!sp.GetRequiredService<IHostEnvironment>().IsDevelopment()
                 || configuration.GetValue<bool>("WhatsApp:SendingEnabled")))
-                throw new InvalidOperationException("La captura guiada WhatsApp solo admite pruebas Development con envíos desactivados.");
+                throw new InvalidOperationException("Guided WhatsApp intake only supports Development tests with sending disabled.");
             return new PostgresWhatsAppProcessingStore(sp.GetRequiredService<NpgsqlDataSource>(), guidedIntake);
         });
         services.AddScoped<ProcessWhatsAppInbox>();
@@ -43,7 +43,7 @@ public static class ServiceRegistration
         services.AddScoped<IOperatorDirectory, PostgresOperatorDirectory>();
         services.AddScoped<ManageOperators>();
         services.AddSingleton(_ => NpgsqlDataSource.Create(configuration.GetConnectionString("Comunibot")
-            ?? throw new InvalidOperationException("Configura ConnectionStrings__Comunibot antes de usar la base de datos.")));
+            ?? throw new InvalidOperationException("Configure ConnectionStrings__Comunibot before using the database.")));
         services.AddScoped<PostgresConversationStore>();
         services.AddScoped<DatabaseMigrator>();
         services.AddScoped<IConversationStore>(sp => sp.GetRequiredService<PostgresConversationStore>());

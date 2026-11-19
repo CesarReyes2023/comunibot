@@ -7,7 +7,7 @@ public sealed partial class PostgresConversationStore
 {
     public async Task<IReadOnlyList<ConversationSummary>> ListAsync(Guid? after, int limit, CancellationToken ct)
     {
-        if (after == Guid.Empty || limit is < 1 or > 100) throw new ArgumentException("Paginación inválida.");
+        if (after == Guid.Empty || limit is < 1 or > 100) throw new ArgumentException("Invalid pagination.");
         await using var connection = await dataSource.OpenConnectionAsync(ct);
         await using var transaction = await connection.BeginTransactionAsync(ct);
         if (!await OperatorRegistration.LockActorAsync(connection, transaction, actor, ct)) return [];

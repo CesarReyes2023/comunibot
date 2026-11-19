@@ -11,11 +11,11 @@ public sealed class WhatsAppSubmissionAuthorizationTests
 {
     [Theory]
     [InlineData("autorizo",false)]
-    [InlineData("autorizo envio invalid",false)]
-    [InlineData("autorizo envio 00000000-0000-0000-0000-000000000000",false)]
+    [InlineData("authorize send invalid",false)]
+    [InlineData("authorize send 00000000-0000-0000-0000-000000000000",false)]
     [InlineData("AUTORIZO ENVIO 11111111-1111-1111-1111-111111111111",true)]
-    [InlineData("revoco envio 11111111-1111-1111-1111-111111111111",true)]
-    [InlineData("rechazo envio 11111111-1111-1111-1111-111111111111",true)]
+    [InlineData("revoke send 11111111-1111-1111-1111-111111111111",true)]
+    [InlineData("reject send 11111111-1111-1111-1111-111111111111",true)]
     public void CommandsRequireAnExplicitOffer(string text,bool valid)
         => Assert.Equal(valid,SubmissionAuthorization.Parse(text) is not null);
 
@@ -45,41 +45,41 @@ public sealed class WhatsAppSubmissionAuthorizationTests
                 await inbox.StoreAsync([message],default);
                 Assert.False(await processor.ExecuteAsync(default));
             }
-            await Send("hola");await Send("acepto datos");
-            foreach(var text in new[]{"basura","Queens","Astoria","31st Ave y 35th St","2026-01-15","confirmar"})await Send(text);
-            await Send("autorizar borrador"); // No operator review: no offer.
+            await Send("hola");await Send("accept data");
+            foreach(var text in new[]{"basura","Queens","Astoria","31st Ave y 35th St","2026-01-15","confirm"})await Send(text);
+            await Send("authorize draft"); // No operator review: no offer.
             Assert.Equal(0L,await Scalar(source,"SELECT count(*) FROM citizen_submission_offers"));
             var conversation=(Guid)(await Scalar(source,"SELECT conversation_id FROM whatsapp_conversations WHERE sender_id='sender'"))!;
             var reviews=new PostgresLocalDraftReviews(source,actor);
             async Task<Guid> Offer()
             {
-                await Send("ver borrador");
+                await Send("view draft");
                 var review=await reviews.GetAsync(conversation,default);
                 Assert.NotNull(review);
                 await reviews.DecideAsync(conversation,review.MessageSequence,review.ContentHash,review.Version,"approved",default);
-                await Send("autorizar borrador");
+                await Send("authorize draft");
                 return (Guid)(await Scalar(source,"SELECT id FROM citizen_submission_offers ORDER BY created_at DESC LIMIT 1"))!;
             }
             var offer=await Offer();
             Assert.Contains("Synthetic recipient",(string)(await Scalar(source,"SELECT content FROM messages ORDER BY sequence DESC LIMIT 1"))!);
             // Another sender cannot use the offer even after accepting their own notice.
-            await Send("hola","other");await Send("acepto datos","other");await Send($"autorizo envio {offer:D}","other");
+            await Send("hola","other");await Send("accept data","other");await Send($"authorize send {offer:D}","other");
             Assert.Equal(0L,await Scalar(source,"SELECT count(*) FROM citizen_submission_decisions"));
-            await Send($"autorizo envio {offer:D}");
+            await Send($"authorize send {offer:D}");
             Assert.Equal("approved",await Scalar(source,"SELECT decision FROM citizen_submission_decisions ORDER BY id DESC LIMIT 1"));
-            await Send($"autorizo envio {offer:D}");
+            await Send($"authorize send {offer:D}");
             Assert.Equal(1L,await Scalar(source,"SELECT count(*) FROM citizen_submission_decisions"));
-            await Send($"revoco envio {offer:D}");
+            await Send($"revoke send {offer:D}");
             Assert.Equal("revoked",await Scalar(source,"SELECT decision FROM citizen_submission_decisions ORDER BY id DESC LIMIT 1"));
             offer=await Offer();
-            await Send("temas"); // Any intervening turn invalidates confirmation of that preview.
-            await Send($"autorizo envio {offer:D}");
+            await Send("topics"); // Any intervening turn invalidates confirmation of that preview.
+            await Send($"authorize send {offer:D}");
             Assert.Equal(2L,await Scalar(source,"SELECT count(*) FROM citizen_submission_decisions"));
             offer=await Offer();
-            await Send($"rechazo envio {offer:D}");
+            await Send($"reject send {offer:D}");
             Assert.Equal("rejected",await Scalar(source,"SELECT decision FROM citizen_submission_decisions ORDER BY id DESC LIMIT 1"));
             offer=await Offer();
-            await inbox.StoreAsync([new("phone","rollback-auth","sender",DateTime.UtcNow,"text",$"autorizo envio {offer:D}")],default);
+            await inbox.StoreAsync([new("phone","rollback-auth","sender",DateTime.UtcNow,"text",$"authorize send {offer:D}")],default);
             await Execute(source,"ALTER TABLE whatsapp_processing_events ADD CONSTRAINT fail_authorization CHECK(false) NOT VALID");
             await Assert.ThrowsAsync<PostgresException>(()=>processor.ExecuteAsync(default));
             Assert.Equal(3L,await Scalar(source,"SELECT count(*) FROM citizen_submission_decisions"));
@@ -88,7 +88,7 @@ public sealed class WhatsAppSubmissionAuthorizationTests
             Assert.Equal(4L,await Scalar(source,"SELECT count(*) FROM citizen_submission_decisions"));
             offer=await Offer();
             await knowledge.ReviewAsync(entry.Id,"withdrawn",2,default);
-            await Send($"autorizo envio {offer:D}");
+            await Send($"authorize send {offer:D}");
             Assert.Equal(4L,await Scalar(source,"SELECT count(*) FROM citizen_submission_decisions"));
             Assert.Equal(0L,await Scalar(source,"SELECT count(*) FROM whatsapp_outbox"));
         }

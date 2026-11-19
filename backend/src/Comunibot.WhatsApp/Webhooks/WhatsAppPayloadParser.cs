@@ -21,7 +21,7 @@ public static class WhatsAppPayloadParser
             if (!value.TryGetProperty("messages", out _)) continue; // Delivery status notification.
             var phone = String(Property(value, "metadata"), "phone_number_id", 128);
             if (!string.Equals(phone, allowedPhoneNumberId, StringComparison.Ordinal))
-                throw new UnauthorizedAccessException("Número receptor no autorizado.");
+                throw new UnauthorizedAccessException("Unauthorized receiving number.");
             foreach (var message in Array(value, "messages"))
             {
                 if (messages.Count >= 1000) throw Invalid();
@@ -54,7 +54,7 @@ public static class WhatsAppPayloadParser
             if (String(value, "messaging_product", 32) != "whatsapp") throw Invalid();
             if (!value.TryGetProperty("statuses", out _)) continue;
             var phone = String(Property(value, "metadata"), "phone_number_id", 128);
-            if (phone != allowedPhoneNumberId) throw new UnauthorizedAccessException("Número receptor no autorizado.");
+            if (phone != allowedPhoneNumberId) throw new UnauthorizedAccessException("Unauthorized receiving number.");
             foreach (var status in Array(value, "statuses"))
             {
                 if (events.Count >= 1000) throw Invalid();
@@ -92,5 +92,5 @@ public static class WhatsAppPayloadParser
         return text;
     }
 
-    private static JsonException Invalid() => new("El evento de WhatsApp no cumple el contrato esperado.");
+    private static JsonException Invalid() => new("The WhatsApp event does not match the expected contract.");
 }

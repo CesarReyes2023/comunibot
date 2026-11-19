@@ -32,13 +32,13 @@ internal static class WhatsAppCitizenConsent
             return decision switch
             {
                 "offered" => CitizenConsentNotice.Text,
-                "accepted" => "Aceptación de prueba registrada. Envía de nuevo tu consulta para comenzar. Esto no autoriza envíos a instituciones.",
-                "declined" => "No continuaremos la captura. El historial y la bandeja técnica no se eliminan automáticamente. Escribe privacidad si deseas revisar el aviso.",
-                _ => "Consentimiento revocado. Se detiene la captura futura; esto no elimina registros anteriores. Escribe privacidad para revisar el aviso."
+                "accepted" => "Test acceptance recorded. Send your question again to begin. This does not authorize sending requests to institutions.",
+                "declined" => "Intake will not continue. History and the technical inbox are not deleted automatically. Enter privacy to review the notice.",
+                _ => "Consent revoked. Future intake is stopped; existing records are not deleted. Enter privacy to review the notice."
             };
         }
         if (state == "accepted") return null;
-        return "La captura está detenida. Escribe privacidad para revisar el aviso y decidir; no se ha autorizado ningún envío.";
+        return "Intake is paused. Enter privacy to review the notice and decide; no sending has been authorized.";
     }
 
     internal static async Task AppendReplyAsync(NpgsqlConnection connection, NpgsqlTransaction transaction,

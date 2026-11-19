@@ -10,7 +10,7 @@ public sealed class PostgresConversationAssignments(NpgsqlDataSource source, ICu
     public async Task<bool> SetAsync(Guid conversationId, string? subject, string? issuer, CancellationToken cancellationToken)
     {
         if (!actor.IsAdministrator) throw new UnauthorizedAccessException();
-        if (!AssignConversation.IsValidIdentity(subject, issuer)) throw new ArgumentException("Identidad inválida.");
+        if (!AssignConversation.IsValidIdentity(subject, issuer)) throw new ArgumentException("Invalid identity.");
         await using var connection = await source.OpenConnectionAsync(cancellationToken);
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         if (subject is not null && issuer is not null

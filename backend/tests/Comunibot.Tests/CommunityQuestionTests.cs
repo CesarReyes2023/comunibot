@@ -49,7 +49,7 @@ public sealed class CommunityQuestionTests
         Assert.Equal(current, turn.State);
         Assert.Equal(evidence.Id, turn.EvidenceId);
         Assert.Contains(evidence.Document.Guidance, turn.Response);
-        Assert.DoesNotContain("BORRADOR PARA REVISIÓN", turn.Response);
+        Assert.DoesNotContain("DRAFT FOR REVIEW", turn.Response);
         foreach (var invalid in new KnowledgeEntry?[] {null, evidence with {State="draft"}, evidence with {State="withdrawn"},
             evidence with {Document=evidence.Document with {ReviewBy=today.AddDays(-1)}},
             evidence with {Document=evidence.Document with {Material="basura"}}})
@@ -76,7 +76,7 @@ public sealed class CommunityQuestionTests
         Assert.Contains("1.1", turn.Response);
         Assert.Null(turn.EvidenceId);
         turn = CollectionIntakeFlow.Advance(new(), "vivienda y empleo", today);
-        Assert.Contains("varios temas", turn.Response);
+        Assert.Contains("several topics", turn.Response);
         Assert.Null(turn.EvidenceId);
         Assert.Null(CommunityQuestions.Find("no necesito trabajo"));
     }
@@ -105,7 +105,7 @@ public sealed class CommunityQuestionTests
             await using var count = source.CreateCommand("SELECT count(*) FROM message_knowledge");
             Assert.Equal(50L, await count.ExecuteScalarAsync());
             Assert.Null(await new PostgresLocalDraftReviews(source,actor).GetAsync(id,default));
-            Assert.Contains("intersección", (await chat.SendAsync("Astoria",id,default))!.Response);
+            Assert.Contains("intersection", (await chat.SendAsync("Astoria",id,default))!.Response);
             await using var outbox = source.CreateCommand("SELECT count(*) FROM whatsapp_outbox");
             Assert.Equal(0L, await outbox.ExecuteScalarAsync());
         });

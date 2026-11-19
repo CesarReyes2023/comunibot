@@ -12,14 +12,14 @@ export function DraftReviews({token}: {token: string}) {
     setReview(await request<Review>(`/api/conversations/${requireId(id)}/draft-review`, token, 'POST', {
       messageSequence: current.messageSequence, contentHash: current.contentHash, version: current.version, decision, confirmedLocalTest: true
     }));
-    operation.setNotice('Decisión local registrada. No se ha enviado ninguna solicitud.');
+    operation.setNotice('Local decision recorded. No request has been sent.');
   }
-  return <section className="card"><h2>Revisión local del borrador</h2><p>Prueba del operador. No acredita consentimiento de un ciudadano real ni habilita envíos.</p><fieldset disabled={operation.busy}>
-    <label htmlFor="review-id">Conversación para revisar</label><input id="review-id" value={id} onChange={e => {setId(e.target.value); setReview(null); setConfirmed(false);}}/>
-    <button className="secondary" onClick={() => void operation.run(async () => {setReview(null); setConfirmed(false); setReview(await request<Review>(`/api/conversations/${requireId(id)}/draft-review`, token));})}>Cargar borrador para revisión</button>
-    {review && <article><p>Estado: {review.state} · {review.approvalEffective ? 'Aprobación local vigente' : 'Sin aprobación local vigente'}</p><p>{review.isCurrent ? 'Último borrador.' : 'Borrador anterior: no se puede aprobar.'} {review.evidenceAvailable ? 'Fuente vigente.' : 'Fuente no disponible para uso actual.'}</p><div className="message"><p>{review.content}</p></div>
-      <label><input type="checkbox" checked={confirmed} onChange={e => setConfirmed(e.target.checked)}/> Revisé el texto completo; confirmo que es una prueba local sin envío.</label>
-      <div className="row actions"><button className="primary" disabled={!confirmed || review.state !== 'pending' || !review.isCurrent || !review.evidenceAvailable} onClick={() => void operation.run(() => decide('approved'))}>Aprobar prueba local</button><button className="danger" disabled={!confirmed || review.state !== 'pending'} onClick={() => void operation.run(() => decide('rejected'))}>Rechazar borrador</button><button className="secondary" disabled={!confirmed || review.state !== 'approved'} onClick={() => void operation.run(() => decide('revoked'))}>Revocar aprobación local</button></div>
+  return <section className="card"><h2>Local draft review</h2><p>Operator test. This does not establish real citizen consent or enable sending.</p><fieldset disabled={operation.busy}>
+    <label htmlFor="review-id">Conversation to review</label><input id="review-id" value={id} onChange={e => {setId(e.target.value); setReview(null); setConfirmed(false);}}/>
+    <button className="secondary" onClick={() => void operation.run(async () => {setReview(null); setConfirmed(false); setReview(await request<Review>(`/api/conversations/${requireId(id)}/draft-review`, token));})}>Load draft for review</button>
+    {review && <article><p>Status: {review.state} · {review.approvalEffective ? 'Local approval valid' : 'No valid local approval'}</p><p>{review.isCurrent ? 'Latest draft.' : 'Older draft: cannot be approved.'} {review.evidenceAvailable ? 'Source valid.' : 'Source unavailable for current use.'}</p><div className="message"><p>{review.content}</p></div>
+      <label><input type="checkbox" checked={confirmed} onChange={e => setConfirmed(e.target.checked)}/> I reviewed the full text and confirm this is a local test without sending.</label>
+      <div className="row actions"><button className="primary" disabled={!confirmed || review.state !== 'pending' || !review.isCurrent || !review.evidenceAvailable} onClick={() => void operation.run(() => decide('approved'))}>Approve local test</button><button className="danger" disabled={!confirmed || review.state !== 'pending'} onClick={() => void operation.run(() => decide('rejected'))}>Reject draft</button><button className="secondary" disabled={!confirmed || review.state !== 'approved'} onClick={() => void operation.run(() => decide('revoked'))}>Revoke local approval</button></div>
     </article>}
   </fieldset><Feedback {...operation}/></section>;
 }

@@ -69,7 +69,7 @@ public sealed class PostgresWhatsAppProcessingStore(NpgsqlDataSource dataSource,
                 INSERT INTO messages(conversation_id, role, content) VALUES ($1, 'citizen', $2) RETURNING sequence
                 """, connection, transaction);
             message.Parameters.AddWithValue(conversationId.Value);
-            message.Parameters.AddWithValue(consentReply is null ? decision.Content! : "[Turno de consentimiento; contenido no incorporado a la captura]");
+            message.Parameters.AddWithValue(consentReply is null ? decision.Content! : "[Consent turn; content not added to intake]");
             sequence = (long)(await message.ExecuteScalarAsync(cancellationToken))!;
             if (consentReply is not null)
                 await WhatsAppCitizenConsent.AppendReplyAsync(connection, transaction, conversationId.Value, inboxId, consentReply, cancellationToken);

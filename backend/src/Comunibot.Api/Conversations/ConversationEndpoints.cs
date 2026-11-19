@@ -33,7 +33,7 @@ public static class ConversationEndpoints
             || request.ConversationId == Guid.Empty)
             return Results.ValidationProblem(new Dictionary<string, string[]>
             {
-                ["request"] = ["Envía un mensaje de 1 a 4000 caracteres y un identificador válido, si corresponde."]
+                ["request"] = ["Send a message of 1 to 4000 characters and a valid identifier, if applicable."]
             });
         var result = await service.SendAsync(request.Message, request.ConversationId, ct);
         return result is null ? Results.NotFound() : Results.Ok(result);

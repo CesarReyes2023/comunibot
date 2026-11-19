@@ -12,7 +12,7 @@ public sealed class ConversationService(IConversationStore store)
     {
         var chatMessage = new ChatMessage(message);
         if (conversationId == Guid.Empty)
-            throw new ArgumentException("El identificador de conversación no puede estar vacío.", nameof(conversationId));
+            throw new ArgumentException("The conversation identifier cannot be empty.", nameof(conversationId));
         var id = conversationId ?? Guid.NewGuid();
         var content = chatMessage.Content;
         return await store.AppendGuidedExchangeAsync(id, conversationId is null, content,

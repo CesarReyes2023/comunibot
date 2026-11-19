@@ -3,7 +3,7 @@ namespace Comunibot.Domain.Conversations;
 public static class HumanHandoff
 {
     public static bool IsRequest(string input) => input.Trim().ToLowerInvariant() is
-        "persona" or "operador" or "atención humana" or "atencion humana" or "hablar con una persona";
+        "human" or "operator" or "human support" or "talk to a person" or "persona" or "operador" or "atención humana" or "atencion humana" or "hablar con una persona";
 
     public static bool IsReason(string? reason) => reason is "missing_evidence" or "citizen_request" or "out_of_scope";
     public static bool IsState(string? state) => state is "pending" or "in_progress" or "closed";

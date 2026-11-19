@@ -15,7 +15,7 @@ public sealed class LocalDraftReviewTests
             var store = new PostgresLocalDraftReviews(source, new TestOperator(IsAdministrator: true));
             var draft = (await store.GetAsync(id, default))!;
             Assert.Equal("pending", draft.State);
-            Assert.Contains("BORRADOR", draft.Content);
+            Assert.Contains("DRAFT", draft.Content);
             Assert.Equal(DraftReviewResultKind.Conflict, (await store.DecideAsync(id, draft.MessageSequence, new string('A', 64), 0, "approved", default)).Kind);
             var results = await Task.WhenAll(Decide(store, id, draft, "approved"), Decide(store, id, draft, "rejected"));
             Assert.Single(results, result => result.Kind == DraftReviewResultKind.Success);

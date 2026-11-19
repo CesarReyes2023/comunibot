@@ -42,7 +42,7 @@ public sealed class CuratedKnowledgeTests
             Assert.Contains(draft.Document.Guidance, response);
             Assert.Contains(draft.Document.ContactUrl, response);
             Assert.Contains(draft.Id.ToString(), response);
-            Assert.Contains("No enviado", response);
+            Assert.Contains("Not sent", response);
             Assert.Equal(1, await Count(source, "message_knowledge"));
             await Assert.ThrowsAsync<PostgresException>(() => store.AppendGuidedExchangeAsync(id, false, "prueba",
                 (state, evidence) => new(state, new string('x', 4001), evidence!.Id), default));
@@ -53,7 +53,7 @@ public sealed class CuratedKnowledgeTests
             await knowledge.ReviewAsync(draft.Id, "withdrawn", 2, default);
             response = (await chat.SendAsync("ver borrador", id, default))!.Response;
             Assert.DoesNotContain(draft.Document.Guidance, response);
-            Assert.Contains("cola de revisión humana", response);
+            Assert.Contains("human review queue", response);
             Assert.Equal("pending", (await handoffs.GetAsync(id, default))!.State);
             Assert.Equal(4, (await handoffs.GetAsync(id, default))!.Version);
             Assert.Equal(1, await Count(source, "message_knowledge")); // Historical citation is preserved.

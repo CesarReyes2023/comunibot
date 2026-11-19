@@ -14,7 +14,7 @@ public sealed class PostgresLocalAccounts(NpgsqlDataSource source) : ILocalAccou
     {
         username = username.Trim().ToLowerInvariant();
         if (username.Length is < 1 or > 64 || username.Any(c => !char.IsAsciiLetterOrDigit(c) && c != '-')
-            || password.Length is < 8 or > 128) throw new ArgumentException("Credenciales locales inválidas.");
+            || password.Length is < 8 or > 128) throw new ArgumentException("Invalid local credentials.");
         var salt = RandomNumberGenerator.GetBytes(32);
         var subject = "local-account-" + Guid.NewGuid().ToString("N");
         await using var connection = await source.OpenConnectionAsync(ct);

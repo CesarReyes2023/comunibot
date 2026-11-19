@@ -10,41 +10,41 @@ public static class CollectionIntakeFlow
     public static CollectionTurn Advance(CollectionIntake current, string message, DateOnly today, KnowledgeEntry? evidence = null)
     {
         if (HumanHandoff.IsRequest(message))
-            return new(current, "Tu solicitud queda registrada en la cola de atención humana. " +
-                "Los datos de captura se conservan. Esto no inicia una conversación en vivo ni confirma un tiempo de respuesta. " +
-                "No se ha enviado ninguna solicitud a una institución.", HandoffReason: "citizen_request");
+            return new(current, "Your request has been added to the human support queue. Your intake details are preserved. " +
+                "This does not start a live conversation or confirm a response time. No request has been sent to an institution.", HandoffReason: "citizen_request");
         if (CollectionIntake.IsSubmissionRequest(message))
-            return new(current, "No se ha registrado una autorización ni enviado una solicitud. " +
-                "Este piloto todavía no dispone de un flujo de autorización ciudadana verificable sobre el borrador exacto y su destinatario. " +
-                "La confirmación de datos y la revisión del operador no sustituyen esa autorización. " +
-                "Tus datos de captura se conservan; puedes continuar el paso pendiente o escribir reiniciar para corregirlos.");
+            return new(current, "No authorization has been recorded and no request has been sent. " +
+                "Authorization requires the separate workflow for the exact draft and recipient. " +
+                "Confirming details and operator review do not replace that authorization. " +
+                "Your intake details are preserved; continue the pending step or enter restart to correct them.");
         var communityTurn = CommunityQuestions.TryAnswer(current, message, today, evidence);
         if (communityTurn is not null) return communityTurn;
         var state = current.Advance(message, today);
         if (evidence?.State != "approved" || evidence.Document.Material != state.Material || evidence.Document.ReviewBy < today)
             evidence = null;
-        var facts = $"Tipo: {state.Material}. Barrio: {state.Neighborhood}, Queens. Intersección aproximada: {state.Intersection}. Fecha programada indicada: {state.ScheduledDate}.";
+        var material = state.Material == "basura" ? "garbage" : "recycling";
+        var facts = $"Type: {material}. Neighborhood: {state.Neighborhood}, Queens. Approximate intersection: {state.Intersection}. Reported scheduled date: {state.ScheduledDate}.";
         var response = state.Step switch
         {
-            "issue" or "material" => "Soy el asistente automatizado de Comunibot. Este piloto prepara borradores de recolección omitida en Queens. ¿Fue basura o reciclaje? Indica uno de los dos. No compartas nombres, teléfonos ni dirección completa. No enviamos solicitudes ni confirmamos plazos. Puedes escribir persona para solicitar atención humana o temas para consultar vivienda, salud, empleo y otros servicios.",
-            "borough" => $"Registré {state.Material}. Para seguir, confirma el distrito escribiendo Queens. Este piloto no cubre otros distritos. Escribe reiniciar para corregir el tipo de residuo.",
-            "neighborhood" => "¿En qué barrio de Queens ocurrió? Indica solo el barrio, entre 2 y 120 caracteres. No incluyas tu dirección completa.",
-            "intersection" => "¿Cuál es la intersección aproximada? Indica las dos calles, entre 2 y 120 caracteres, sin número de vivienda ni datos personales.",
-            "date" => "¿Para qué fecha estaba programada la recolección omitida? Usa AAAA-MM-DD, por ejemplo 2026-01-15. Debe ser una fecha válida que no esté en el futuro.",
-            "review" => $"Revisa los datos: {facts}\nEscribe confirmar para preparar el borrador, o reiniciar para corregirlos. Confirmar estos datos no autoriza ningún envío.",
-            "ready" => $"RESUMEN PARA TI\nRegistraste una recolección de {state.Material} omitida en {state.Neighborhood}, Queens, para el {state.ScheduledDate}. El siguiente paso es que un operador revise los datos y valide el procedimiento y destinatario oficial.\n\nBORRADOR PARA REVISIÓN\nDestinatario: pendiente de validación.\nAsunto: solicitud de revisión de recolección omitida en Queens.\nPor medio de la presente comunico la siguiente situación, según los datos proporcionados: {facts}\nSolicito que se revise lo ocurrido y se informe el procedimiento aplicable para atenderlo.\n\nNo enviado. Sin fundamentos legales, contactos ni plazos verificados. No se ha presentado una solicitud a NYC 311. Escribe reiniciar si necesitas corregir los datos.",
-            _ => throw new InvalidOperationException("Estado de recopilación no reconocido.")
+            "issue" or "material" => "I am Comunibot, an automated assistant. This pilot prepares drafts for missed collections in Queens. Was it garbage or recycling? Choose one. Do not share names, phone numbers or a full address. We do not submit requests or confirm deadlines. Enter human for human support or topics to explore housing, health, employment and other services.",
+            "borough" => $"Recorded: {material}. To continue, confirm the borough by entering Queens. This pilot does not cover other boroughs. Enter restart to correct the waste type.",
+            "neighborhood" => "In which Queens neighborhood did this happen? Enter only the neighborhood, between 2 and 120 characters. Do not include your full address.",
+            "intersection" => "What is the approximate intersection? Enter the two streets, between 2 and 120 characters, without a house number or personal details.",
+            "date" => "What was the scheduled date of the missed collection? Use YYYY-MM-DD, for example 2026-01-15. Enter a valid date that is not in the future.",
+            "review" => $"Review your details: {facts}\nEnter confirm to prepare the draft, or restart to correct the details. Confirming these details does not authorize sending.",
+            "ready" => $"YOUR SUMMARY\nYou reported a missed {material} collection in {state.Neighborhood}, Queens, scheduled for {state.ScheduledDate}. The next step is for an operator to review the details and validate the official procedure and recipient.\n\nDRAFT FOR REVIEW\nRecipient: pending validation.\nSubject: request to review a missed collection in Queens.\nI am reporting the following situation based on the information provided: {facts}\nPlease review what happened and explain the applicable procedure for addressing it.\n\nNot sent. No verified legal grounds, contacts or deadlines. No request has been submitted to NYC 311. Enter restart to correct the details.",
+            _ => throw new InvalidOperationException("Unrecognized intake state.")
         };
         if (current.Step == "issue" && state.Step != "issue")
-            response = "Soy el asistente automatizado de Comunibot. Prepararemos un borrador sin enviarlo. No compartas datos personales. " + response;
+            response = "I am Comunibot, an automated assistant. We will prepare a draft without sending it. Do not share personal information. " + response;
         if (state.Step == "ready" && evidence is not null)
         {
             var source = evidence.Document;
-            var citation = $"Fuente revisada: {source.Title}\n{source.SourceUrl}\nRevisión: {evidence.Id}";
-            response = $"RESUMEN PARA TI\nRegistraste una recolección de {state.Material} omitida en {state.Neighborhood}, Queens, para el {state.ScheduledDate}.\nOrientación aprobada: {source.Guidance}\n\nBORRADOR PARA REVISIÓN\nDestinatario validado por el revisor: {source.Recipient}\nCanal de contacto: {source.ContactUrl}\nAsunto: solicitud de revisión de recolección omitida en Queens.\nPor medio de la presente comunico la siguiente situación, según los datos proporcionados: {facts}\nSolicito que se revise lo ocurrido y se informe el procedimiento aplicable para atenderlo.\n\n{citation}\nLa fuente respalda la orientación y el destinatario, no verifica los hechos declarados.\nNo enviado. No es asesoría legal ni confirma elegibilidad o plazos. No se ha presentado una solicitud a NYC 311. Se requiere revisión y autorización ciudadana antes de cualquier envío. Escribe reiniciar para corregir los datos.";
+            var citation = $"Reviewed source: {source.Title}\n{source.SourceUrl}\nRevision: {evidence.Id}";
+            response = $"YOUR SUMMARY\nYou reported a missed {material} collection in {state.Neighborhood}, Queens, scheduled for {state.ScheduledDate}.\nApproved guidance: {source.Guidance}\n\nDRAFT FOR REVIEW\nRecipient validated by the reviewer: {source.Recipient}\nContact channel: {source.ContactUrl}\nSubject: request to review a missed collection in Queens.\nI am reporting the following situation based on the information provided: {facts}\nPlease review what happened and explain the applicable procedure for addressing it.\n\n{citation}\nThe source supports the guidance and recipient; it does not verify the reported facts.\nNot sent. This is not legal advice and does not confirm eligibility or deadlines. No request has been submitted to NYC 311. Review and citizen authorization are required before sending anything. Enter restart to correct the details.";
         }
         if (state.Step == "ready" && evidence is null)
-            response += "\nLa conversación queda en la cola de revisión humana por falta de evidencia aprobada. No es asesoría legal.";
+            response += "\nThe conversation has been added to the human review queue because approved evidence is unavailable. This is not legal advice.";
         return new(state, response, state.Step == "ready" ? evidence?.Id : null, state.Step == "ready" && evidence is null ? "missing_evidence" : null);
     }
 }

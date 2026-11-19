@@ -23,7 +23,7 @@ public sealed class PostgresLocalDraftReviews(NpgsqlDataSource source, ICurrentO
     public async Task<DraftReviewResult> DecideAsync(Guid conversationId, long messageSequence, string contentHash,
         long version, string decision, CancellationToken ct)
     {
-        if (!LocalDraftReviewInput.IsValid(messageSequence, contentHash, version, decision)) throw new ArgumentException("Revisión inválida.");
+        if (!LocalDraftReviewInput.IsValid(messageSequence, contentHash, version, decision)) throw new ArgumentException("Invalid review.");
         await using var connection = await source.OpenConnectionAsync(ct);
         await using var transaction = await connection.BeginTransactionAsync(ct);
         if (!await ConversationAuthorization.LockAndAuthorizeAsync(connection, transaction, actor, conversationId, ct))
