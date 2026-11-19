@@ -16,9 +16,11 @@ public sealed class PostgresWhatsAppOutbox(NpgsqlDataSource source, ICurrentOper
             inbox.Parameters.AddWithValue(inboxId);
             await using var reader = await inbox.ExecuteReaderAsync(ct);
             if (!await reader.ReadAsync(ct)) return new(OutboxResultKind.NotFound);
-            if (reader.GetString(0) != "processed") return new(OutboxResultKind.Conflict);
+            if (reader.GetString(0) != "processed") return new(actor.IsAdministrator ? OutboxResultKind.Conflict : OutboxResultKind.NotFound);
             conversationId = reader.GetGuid(1);
         }
+        if (!await ConversationAuthorization.LockAndAuthorizeAsync(connection, transaction, actor, conversationId, ct))
+            return new(OutboxResultKind.NotFound);
         await using var create = new NpgsqlCommand("""
             INSERT INTO whatsapp_outbox(id, inbox_id, conversation_id, body) VALUES ($1, $2, $3, $4)
             ON CONFLICT (inbox_id) DO NOTHING RETURNING id
@@ -66,9 +68,16 @@ public sealed class PostgresWhatsAppOutbox(NpgsqlDataSource source, ICurrentOper
         return new(OutboxResultKind.Success, entry with { State = next });
     }
 
-    private static async Task<OutboxEntry?> ReadAsync(NpgsqlConnection connection, NpgsqlTransaction transaction,
+    private async Task<OutboxEntry?> ReadAsync(NpgsqlConnection connection, NpgsqlTransaction transaction,
         Guid id, bool byInbox, CancellationToken ct)
     {
+        // Resolve only the parent ID first, then lock conversation before outbox consistently.
+        await using var parent = new NpgsqlCommand(byInbox
+            ? "SELECT conversation_id FROM whatsapp_outbox WHERE inbox_id = $1"
+            : "SELECT conversation_id FROM whatsapp_outbox WHERE id = $1", connection, transaction);
+        parent.Parameters.AddWithValue(id);
+        if (await parent.ExecuteScalarAsync(ct) is not Guid conversationId
+            || !await ConversationAuthorization.LockAndAuthorizeAsync(connection, transaction, actor, conversationId, ct)) return null;
         var sql = byInbox
             ? "SELECT id, inbox_id, conversation_id, body, state FROM whatsapp_outbox WHERE inbox_id = $1 FOR UPDATE"
             : "SELECT id, inbox_id, conversation_id, body, state FROM whatsapp_outbox WHERE id = $1 FOR UPDATE";

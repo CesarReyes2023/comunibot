@@ -10,3 +10,8 @@ TestResults/
 **/dist/
 .npm-cache/
 .local/
+**/test-results/
+**/playwright-report/
+
+**/.vercel/
+~$*

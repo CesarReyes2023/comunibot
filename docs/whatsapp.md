@@ -2,11 +2,11 @@
 
 ## Alcance implementado
 
-La preparación y revisión local de acuses está implementada en una [bandeja de salida](whatsapp-outbox.md), con migración 005. El envío a Meta sigue pendiente; aprobar una entrada todavía no envía mensajes.
+La preparación y revisión local de acuses está implementada en una [bandeja de salida](whatsapp-outbox.md), con migración 005. La migración 008 agrega [despacho manual opcional](whatsapp-dispatch.md), desactivado por defecto. Aprobar una entrada no envía mensajes. Los callbacks se registran y consultan con la migración 009; ver [entrega](whatsapp-delivery.md). La cuenta real sigue pendiente.
 
 `GET /api/webhooks/whatsapp` verifica la suscripción y devuelve el challenge como texto. `POST` valida la firma sobre los bytes originales, normaliza los mensajes y los guarda en una bandeja PostgreSQL. No requiere JWT de operador: la autenticidad de los POST depende de la firma HMAC-SHA256 de Meta.
 
-El consumidor opcional transforma textos pendientes en mensajes de conversación. Todavía no ejecuta clasificación, procesa archivos ni envía respuestas. No se ha conectado una cuenta real de Meta ni publicado la API.
+El consumidor opcional transforma textos pendientes en mensajes de conversación. Todavía no ejecuta clasificación, procesa archivos ni envía respuestas automáticamente. El despacho se invoca por separado. No se ha conectado una cuenta real de Meta ni publicado la API.
 
 ## Arquitectura
 
@@ -26,7 +26,7 @@ Variables de entorno del proceso API:
 | `WhatsApp__VerifyToken` | Valor elegido para verificar la suscripción GET; debe coincidir con la configuración en Meta. |
 | `WhatsApp__AppSecret` | App Secret de Meta utilizado para comprobar la firma de POST. Es distinto del verify token y del access token. |
 | `WhatsApp__PhoneNumberId` | ID del número de negocio receptor permitido para el piloto. |
-| `ConnectionStrings__Comunibot` | Conexión PostgreSQL, con migración 005 aplicada. |
+| `ConnectionStrings__Comunibot` | Conexión PostgreSQL, con migración 010 aplicada. |
 
 No guardar secretos en appsettings versionados ni en logs. Sin alguna de las tres opciones de WhatsApp, el webhook devuelve 503. La validación local puede usar valores ficticios; no constituyen una conexión con WhatsApp real.
 
@@ -55,15 +55,15 @@ Para conectar Meta posteriormente se necesita una URL HTTPS accesible que termin
 
 Se recorren todas las entradas y cambios de tipo `messages`. Máximo local: 1000 mensajes por petición y profundidad JSON 32. El texto se conserva sin truncarlo, con límite local de 65536 caracteres; esto no modifica los límites del proveedor.
 
-Los mensajes de texto se guardan con estado `pending`. Los demás tipos se registran como `unsupported` con identificadores, remitente, tipo y fechas, pero sin descargar archivos ni guardar su contenido o referencias multimedia. Por tanto, el contenido de medios no se podrá recuperar desde esta bandeja: su soporte sigue pendiente. Las notificaciones de estado de entrega y otros campos se reconocen con 200 sin persistencia en este incremento.
+Los mensajes de texto se guardan con estado `pending`. Los demás tipos se registran como `unsupported` con identificadores, remitente, tipo y fechas, pero sin descargar archivos ni guardar su contenido o referencias multimedia. Por tanto, el contenido de medios no se podrá recuperar desde esta bandeja: su soporte sigue pendiente. Las notificaciones de entrega se validan y persisten según [estados de entrega](whatsapp-delivery.md); otros campos no utilizados se omiten.
 
 La bandeja contiene datos personales (identificador del remitente y texto), a diferencia de los eventos de auditoría de operadores. No se guarda el JSON original, perfiles de contactos, firmas o secretos. Usar mensajes sintéticos durante el desarrollo; faltan controles de retención, tratamiento de medios y flujo de consentimiento antes del piloto con ciudadanos.
 
 ## Idempotencia y transacciones
 
-La combinación `(phone_number_id, provider_message_id)` es única. Un reintento no crea otra fila ni sobrescribe la primera versión. Toda la petición se guarda en una transacción; si falla una fila, se revierte el lote. El orden estable de inserción reduce conflictos entre lotes concurrentes. Esto garantiza deduplicación de recepción, no procesamiento o envío exactamente una vez.
+La combinación `(phone_number_id, provider_message_id)` es única. Un reintento no crea otra fila ni sobrescribe la primera versión. El lote de mensajes se guarda en una transacción; si falla una fila, se revierte ese lote. En peticiones mixtas, el lote de estados tiene una transacción independiente; ambos se deduplican al reintentar y solo se devuelve 200 cuando terminan los dos. El orden estable de inserción reduce conflictos entre lotes concurrentes. Esto garantiza deduplicación de recepción, no procesamiento o envío exactamente una vez.
 
-El timestamp del proveedor se conserva como dato del mensaje; no se usa como barrera contra reintentos tardíos. La firma y la clave única protegen la recepción. Readiness exige migración 005 y acceso a bandeja, conversaciones, outbox y eventos.
+El timestamp del proveedor se conserva como dato del mensaje; no se usa como barrera contra reintentos tardíos. La firma y la clave única protegen la recepción. Readiness exige migración 010 y acceso a bandeja, conversaciones, outbox, intentos y eventos, incluidos los de entrega.
 
 ## Pruebas y siguiente incremento
 
@@ -71,7 +71,7 @@ Las pruebas HTTP usan firmas reales calculadas con secretos sintéticos y un alm
 
 Validación de este incremento: 39 pruebas aprobadas, sin omisiones, con PostgreSQL en `comunibot_tests`. La migración 003 se aplicó a la base de pruebas, no a la base del piloto. NuGet conservó una advertencia de consulta de vulnerabilidades por restricciones de red.
 
-La outbox con preparación y revisión local está implementada; ver `whatsapp-outbox.md`. Siguiente incremento: despachador, tratamiento de fallos ambiguos y estados de entrega. Después se conectará el proveedor real para verificar el recorrido completo. No marcar el módulo WhatsApp como terminado mientras falte ese recorrido.
+La outbox con preparación y revisión local está implementada; ver `whatsapp-outbox.md`. El despacho manual y el tratamiento conservador de fallos ambiguos se describen en `whatsapp-dispatch.md`. El registro de estados y su conciliación por identificador están implementados; falta recuperar intentos sin identificador y conectar el proveedor real para verificar el recorrido completo. El cierre del módulo requiere validar ese recorrido completo.
 
 ## Consumo de bandeja y conversaciones (27 de octubre de 2026)
 
@@ -95,7 +95,7 @@ Se usa un bloqueo transaccional de consumidor para serializar transacciones cort
 
 El worker consulta cada 2 segundos cuando no hay trabajo y espera 50 ms entre mensajes procesados. Ante un fallo espera 10 segundos y reintenta, sin límite ni dead-letter para errores inesperados en esta etapa. Un error persistente puede bloquear el primer pendiente: se requiere intervención operativa; no se descarta silenciosamente. No es una solución de alto volumen ni una garantía de envío exactamente una vez.
 
-Las pruebas usan un esquema aislado en la base de pruebas para verificar migraciones repetibles, consumidores concurrentes, separación por remitente/número, deduplicación después de reabrir conexiones, rechazo de texto y rollback ante fallo del evento final. El usuario de pruebas necesita permiso para crear esquemas. La activación y parada del worker se verifican con almacenamiento simulado. La cuenta real de WhatsApp y la salida siguen pendientes.
+Las pruebas usan un esquema aislado en la base de pruebas para verificar migraciones repetibles, consumidores concurrentes, separación por remitente/número, deduplicación después de reabrir conexiones, rechazo de texto y rollback ante fallo del evento final. El usuario de pruebas necesita permiso para crear esquemas. La activación y parada del worker se verifican con almacenamiento simulado. La salida manual tiene pruebas separadas; la cuenta real de WhatsApp sigue pendiente.
 
 ## Fuentes del contrato de recepción
 

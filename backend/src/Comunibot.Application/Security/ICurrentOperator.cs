@@ -5,4 +5,5 @@ public interface ICurrentOperator
 {
     string Subject { get; }
     string Issuer { get; }
+    bool IsAdministrator { get; }
 }

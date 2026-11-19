@@ -8,11 +8,26 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Comunibot.Application\Comunibot.Application.csproj" />
+    <ProjectReference Include="..\Comunibot.Domain\Comunibot.Domain.csproj" />
     <PackageReference Include="Npgsql" Version="8.0.4" />
     <EmbeddedResource Include="Persistence\001_conversations.sql" />
     <EmbeddedResource Include="Persistence\002_audit.sql" />
     <EmbeddedResource Include="Persistence\003_whatsapp_inbox.sql" />
     <EmbeddedResource Include="Persistence\004_whatsapp_processing.sql" />
     <EmbeddedResource Include="Persistence\005_whatsapp_outbox.sql" />
+    <EmbeddedResource Include="Persistence\006_conversation_assignments.sql" />
+    <EmbeddedResource Include="Persistence\007_operator_directory.sql" />
+    <EmbeddedResource Include="Persistence\008_whatsapp_dispatch.sql" />
+    <EmbeddedResource Include="Persistence\009_whatsapp_delivery.sql" />
+    <EmbeddedResource Include="Persistence\010_local_accounts.sql" />
+    <EmbeddedResource Include="Persistence\011_human_handoffs.sql" />
+    <EmbeddedResource Include="Persistence\012_collection_intake.sql" />
+    <EmbeddedResource Include="Persistence\013_curated_knowledge.sql" />
+    <EmbeddedResource Include="Persistence\014_local_draft_reviews.sql" />
+    <EmbeddedResource Include="Persistence\015_community_cases.sql" />
+    <EmbeddedResource Include="Persistence\016_whatsapp_guided_replies.sql" />
   </ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Persistence/017_community_questions.sql" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Persistence/018_citizen_consent.sql" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Persistence/019_submission_authorization.sql" /></ItemGroup>
 </Project>

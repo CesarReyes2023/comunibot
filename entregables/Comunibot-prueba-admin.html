@@ -1,0 +1,23 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Comunibot · Prueba de administrador</title>
+<style>body{font:17px system-ui;background:#eff4f8;color:#17334a;max-width:900px;margin:48px auto;padding:24px}section{background:white;border-radius:16px;padding:28px;margin:20px 0}h1{font-size:34px}.ok{color:#14734b}li{margin:12px 0}blockquote{border-left:4px solid #20877e;padding:18px;background:#f1f8f6}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}small{color:#536879}</style>
+<h1>Comunibot: administrador probado</h1><p>Resultados reales de la API local y PostgreSQL · 2026-11-06 18:50:48</p>
+<section><h2 class="ok">Prueba completada</h2><ul><li>Base de datos y esquema disponibles.</li><li>Sin credenciales: HTTP 401.</li><li>local-admin habilitó y consultó al operador ficticio demo-operator.</li><li>Conversación creada y recuperada desde PostgreSQL.</li></ul><p>Identidad: <b>local-admin</b> · Rol: <b>Administrator</b></p></section>
+<section><h2>Conversación de prueba</h2><p><b>Ciudadano:</b> Prueba ficticia: no recogieron el reciclaje en Queens.</p><blockquote>Puedo ayudarte a preparar un borrador sobre una recolecci&#243;n omitida en Queens. Comparte solo el barrio, una intersecci&#243;n aproximada, la fecha programada y si era basura o reciclaje. No compartas una direcci&#243;n completa ni datos personales. Este prototipo no env&#237;a reportes a NYC 311 y no confirma plazos; cualquier dato oficial debe verificarse antes de actuar.</blockquote><small>Conversación: 6b6b1c69-facd-4207-a208-eecb70938ec6</small></section>
+<section><h2>Historial devuelto por la API</h2><pre>{
+    &quot;id&quot;:  &quot;6b6b1c69-facd-4207-a208-eecb70938ec6&quot;,
+    &quot;messages&quot;:  [
+                     {
+                         &quot;sequence&quot;:  7,
+                         &quot;role&quot;:  &quot;citizen&quot;,
+                         &quot;content&quot;:  &quot;Prueba ficticia: no recogieron el reciclaje en Queens.&quot;,
+                         &quot;createdAt&quot;:  &quot;2026-11-07T00:50:48.250331Z&quot;
+                     },
+                     {
+                         &quot;sequence&quot;:  8,
+                         &quot;role&quot;:  &quot;assistant&quot;,
+                         &quot;content&quot;:  &quot;Puedo ayudarte a preparar un borrador sobre una recolecci&#243;n omitida en Queens. Comparte solo el barrio, una intersecci&#243;n aproximada, la fecha programada y si era basura o reciclaje. No compartas una direcci&#243;n completa ni datos personales. Este prototipo no env&#237;a reportes a NYC 311 y no confirma plazos; cualquier dato oficial debe verificarse antes de actuar.&quot;,
+                         &quot;createdAt&quot;:  &quot;2026-11-07T00:50:48.250331Z&quot;
+                     }
+                 ]
+}</pre></section>
+<p>Este es un informe estático de la prueba, no el panel administrativo. El chat responde con reglas fijas; todavía no utiliza IA ni envía mensajes a WhatsApp. No se incluyen tokens ni contraseñas.</p></html>

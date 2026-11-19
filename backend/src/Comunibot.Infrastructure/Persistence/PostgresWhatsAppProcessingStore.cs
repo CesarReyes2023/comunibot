@@ -4,7 +4,7 @@ using NpgsqlTypes;
 
 namespace Comunibot.Infrastructure.Persistence;
 
-public sealed class PostgresWhatsAppProcessingStore(NpgsqlDataSource dataSource) : IWhatsAppProcessingStore
+public sealed class PostgresWhatsAppProcessingStore(NpgsqlDataSource dataSource, bool guidedIntakeEnabled = false, bool requireConsent = true) : IWhatsAppProcessingStore
 {
     public async Task<bool> ProcessNextAsync(Func<string, WhatsAppMessageDecision> prepare, CancellationToken cancellationToken)
     {
@@ -53,12 +53,30 @@ public sealed class PostgresWhatsAppProcessingStore(NpgsqlDataSource dataSource)
                 create.Parameters.AddWithValue(senderId);
                 await create.ExecuteNonQueryAsync(cancellationToken);
             }
+            if (guidedIntakeEnabled)
+            {
+                await using var parentLock = new NpgsqlCommand("SELECT id FROM conversations WHERE id = $1 FOR UPDATE", connection, transaction);
+                parentLock.Parameters.AddWithValue(conversationId.Value);
+                await parentLock.ExecuteScalarAsync(cancellationToken);
+            }
+            var consentReply = guidedIntakeEnabled && requireConsent
+                ? await WhatsAppCitizenConsent.RespondAsync(connection, transaction, conversationId.Value, inboxId, decision.Content!, cancellationToken)
+                : null;
+            var authorizationReply = guidedIntakeEnabled && requireConsent && consentReply is null
+                ? await WhatsAppSubmissionAuthorization.RespondAsync(connection, transaction, conversationId.Value, inboxId, decision.Content!, cancellationToken)
+                : null;
             await using var message = new NpgsqlCommand("""
                 INSERT INTO messages(conversation_id, role, content) VALUES ($1, 'citizen', $2) RETURNING sequence
                 """, connection, transaction);
             message.Parameters.AddWithValue(conversationId.Value);
-            message.Parameters.AddWithValue(decision.Content!);
+            message.Parameters.AddWithValue(consentReply is null ? decision.Content! : "[Turno de consentimiento; contenido no incorporado a la captura]");
             sequence = (long)(await message.ExecuteScalarAsync(cancellationToken))!;
+            if (consentReply is not null)
+                await WhatsAppCitizenConsent.AppendReplyAsync(connection, transaction, conversationId.Value, inboxId, consentReply, cancellationToken);
+            else if (authorizationReply is not null)
+                await WhatsAppCitizenConsent.AppendReplyAsync(connection, transaction, conversationId.Value, inboxId, authorizationReply, cancellationToken);
+            else if (guidedIntakeEnabled)
+                await WhatsAppGuidedIntake.AppendAsync(connection, transaction, conversationId.Value, inboxId, decision.Content!, cancellationToken);
         }
 
         var state = decision.RejectionCode is null ? "processed" : "rejected";

@@ -53,11 +53,18 @@ public static class WhatsAppWebhookEndpoints
         var bytes = body.ToArray();
         if (!WebhookSignature.IsValid(bytes, signature[0], options.AppSecret)) return Results.Unauthorized();
         IReadOnlyList<InboundWhatsAppMessage> messages;
-        try { messages = WhatsAppPayloadParser.Parse(bytes, options.PhoneNumberId); }
+        IReadOnlyList<WhatsAppDeliveryEvent> statuses;
+        try
+        {
+            messages = WhatsAppPayloadParser.Parse(bytes, options.PhoneNumberId);
+            statuses = WhatsAppPayloadParser.ParseStatuses(bytes, options.PhoneNumberId);
+        }
         catch (JsonException) { return Results.BadRequest(); }
         catch (UnauthorizedAccessException) { return Results.StatusCode(403); }
         if (messages.Count > 0)
             await services.GetRequiredService<IWhatsAppInbox>().StoreAsync(messages, ct);
+        if (statuses.Count > 0)
+            await services.GetRequiredService<IWhatsAppDeliveryStore>().StoreAsync(statuses, ct);
         // Database failures propagate as 5xx, so an uncommitted delivery is never acknowledged.
         return Results.Ok();
     }

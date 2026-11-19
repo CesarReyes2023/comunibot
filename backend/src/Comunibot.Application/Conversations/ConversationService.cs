@@ -4,7 +4,7 @@ namespace Comunibot.Application.Conversations;
 
 public record ConversationReply(Guid ConversationId, string Response);
 
-public sealed class ConversationService(IConversationStore store, ChatService chat)
+public sealed class ConversationService(IConversationStore store)
 {
     public const int MaxMessageLength = ChatMessage.MaxLength;
 
@@ -15,8 +15,7 @@ public sealed class ConversationService(IConversationStore store, ChatService ch
             throw new ArgumentException("El identificador de conversación no puede estar vacío.", nameof(conversationId));
         var id = conversationId ?? Guid.NewGuid();
         var content = chatMessage.Content;
-        var response = chat.GenerateResponse(content);
-        var saved = await store.AppendExchangeAsync(id, conversationId is null, content, response, cancellationToken);
-        return saved ? new ConversationReply(id, response) : null;
+        return await store.AppendGuidedExchangeAsync(id, conversationId is null, content,
+            (state, evidence) => CollectionIntakeFlow.Advance(state, content, DateOnly.FromDateTime(DateTime.UtcNow), evidence), cancellationToken);
     }
 }

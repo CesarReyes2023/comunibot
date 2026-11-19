@@ -9,4 +9,5 @@
   <ItemGroup>
     <ProjectReference Include="..\Comunibot.Domain\Comunibot.Domain.csproj" />
   </ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Knowledge/community-questions.json" /></ItemGroup>
 </Project>

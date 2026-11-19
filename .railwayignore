@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!.dockerignore
+!railway.json
+!global.json
+!backend/
+!backend/src/
+!backend/src/**
+**/bin/
+**/obj/
+**/.env*
+**/*.user
+**/appsettings.Development.json
+**/Properties/launchSettings.json

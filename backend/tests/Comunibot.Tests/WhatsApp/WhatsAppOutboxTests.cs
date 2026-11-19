@@ -36,13 +36,13 @@ public class WhatsAppOutboxTests
             var inbox = new PostgresWhatsAppInbox(source);
             await inbox.StoreAsync([new("phone", "message", "sender", DateTime.UtcNow, "text", "basura")], default);
             var inboxId = (Guid)(await Scalar(source, "SELECT id FROM whatsapp_inbox"))!;
-            var store = new PostgresWhatsAppOutbox(source, new TestOperator());
+            var store = new PostgresWhatsAppOutbox(source, new TestOperator(IsAdministrator: true));
             var service = new ReviewWhatsAppOutbox(store);
             Assert.Equal(OutboxResultKind.NotFound, (await service.PrepareAsync(Guid.NewGuid(), default)).Kind);
             Assert.Equal(OutboxResultKind.Conflict, (await service.PrepareAsync(inboxId, default)).Kind);
             Assert.True(await new ProcessWhatsAppInbox(new PostgresWhatsAppProcessingStore(source)).ExecuteAsync(default));
 
-            var invalidActor = new ReviewWhatsAppOutbox(new PostgresWhatsAppOutbox(source, new TestOperator(new string('x', 257))));
+            var invalidActor = new ReviewWhatsAppOutbox(new PostgresWhatsAppOutbox(source, new TestOperator(new string('x', 257), IsAdministrator: true)));
             await Assert.ThrowsAsync<PostgresException>(() => invalidActor.PrepareAsync(inboxId, default));
             Assert.Equal(0L, await Scalar(source, "SELECT count(*) FROM whatsapp_outbox"));
 
@@ -69,7 +69,7 @@ public class WhatsAppOutboxTests
             Assert.Equal(OutboxResultKind.Conflict, (await service.ReviewAsync(id, true, default)).Kind);
             Assert.Equal(OutboxResultKind.Success, (await service.ReviewAsync(id, false, default)).Kind);
             await using var reopened = NpgsqlDataSource.Create(settings.ConnectionString);
-            var reopenedService = new ReviewWhatsAppOutbox(new PostgresWhatsAppOutbox(reopened, new TestOperator()));
+            var reopenedService = new ReviewWhatsAppOutbox(new PostgresWhatsAppOutbox(reopened, new TestOperator(IsAdministrator: true)));
             Assert.Equal("cancelled", (await reopenedService.PrepareAsync(inboxId, default)).Entry!.State);
             Assert.Equal("cancelled", (await reopenedService.GetAsync(id, default))!.State);
             Assert.Equal(1L, await Scalar(source, "SELECT count(*) FROM whatsapp_outbox_events WHERE action = 'cancelled'"));

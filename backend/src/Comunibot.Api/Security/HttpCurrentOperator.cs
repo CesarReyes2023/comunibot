@@ -6,6 +6,8 @@ public sealed class HttpCurrentOperator(IHttpContextAccessor accessor) : ICurren
 {
     public string Subject => GetClaim("sub");
     public string Issuer => GetClaim("iss");
+    public bool IsAdministrator => accessor.HttpContext?.User is { Identity.IsAuthenticated: true } user
+        && user.IsInRole("Administrator");
 
     private string GetClaim(string name)
     {

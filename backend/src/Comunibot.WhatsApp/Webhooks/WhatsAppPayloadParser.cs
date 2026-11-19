@@ -40,6 +40,36 @@ public static class WhatsAppPayloadParser
         return messages;
     }
 
+    public static IReadOnlyList<WhatsAppDeliveryEvent> ParseStatuses(ReadOnlyMemory<byte> body, string allowedPhoneNumberId)
+    {
+        using var document = JsonDocument.Parse(body, new JsonDocumentOptions { MaxDepth = 32 });
+        var root = document.RootElement;
+        if (String(root, "object", 64) != "whatsapp_business_account") throw Invalid();
+        var events = new List<WhatsAppDeliveryEvent>();
+        foreach (var entry in Array(root, "entry"))
+        foreach (var change in Array(entry, "changes"))
+        {
+            if (String(change, "field", 128) != "messages") continue;
+            var value = Property(change, "value");
+            if (String(value, "messaging_product", 32) != "whatsapp") throw Invalid();
+            if (!value.TryGetProperty("statuses", out _)) continue;
+            var phone = String(Property(value, "metadata"), "phone_number_id", 128);
+            if (phone != allowedPhoneNumberId) throw new UnauthorizedAccessException("Número receptor no autorizado.");
+            foreach (var status in Array(value, "statuses"))
+            {
+                if (events.Count >= 1000) throw Invalid();
+                if (!long.TryParse(String(status, "timestamp", 20), NumberStyles.None,
+                    CultureInfo.InvariantCulture, out var seconds)) throw Invalid();
+                DateTime occurredAt;
+                try { occurredAt = DateTimeOffset.FromUnixTimeSeconds(seconds).UtcDateTime; }
+                catch (ArgumentOutOfRangeException) { throw Invalid(); }
+                events.Add(new(phone, String(status, "id", 512), String(status, "recipient_id", 128),
+                    String(status, "status", 64), occurredAt));
+            }
+        }
+        return events;
+    }
+
     private static JsonElement Property(JsonElement element, string name)
     {
         if (element.ValueKind != JsonValueKind.Object || !element.TryGetProperty(name, out var value)) throw Invalid();

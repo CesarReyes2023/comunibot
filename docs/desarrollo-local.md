@@ -41,7 +41,7 @@ cd frontend/comunibot-test
 npm.cmd run dev
 ```
 
-Abrir <http://127.0.0.1:5173>. Vite conecta `/chat` y `/api` con la API en el puerto `5105`. Enviar un ejemplo, copiar el ID, pulsar **Nueva conversación** y usar **Cargar historial** con ese ID para verificar la recuperación.
+Abrir <http://127.0.0.1:5180>. El panel React + TypeScript requiere conectar una sesión con JWT generado en la misma terminal de la API; ver [frontend](frontend.md). Vite conecta `/chat`, `/api` y `/swagger` con la API en el puerto `5105`. Enviar un ejemplo, copiar el ID, pulsar **Nueva conversación** y usar **Cargar historial** con ese ID para verificar la recuperación.
 
 Para las pruebas de integración, en la terminal donde se recuperó la contraseña:
 
@@ -58,15 +58,17 @@ Detener Vite y la API con `Ctrl+C` en sus terminales. Detener esta instancia de 
 
 ## API
 
+Aplicar las migraciones hasta la 016. Habilitar al operador mediante un token Administrator antes de probar el chat. Ver [registro local de operadores](operadores.md). Un JWT Operator válido sin registro habilitado no basta para crear o consultar conversaciones. El despacho manual de WhatsApp permanece desactivado; ver [despacho](whatsapp-dispatch.md) y [consulta de entrega](whatsapp-delivery.md).
+
 Usar `backend/src/Comunibot.Api/Comunibot.Api.http` o Swagger en la URL de arranque.
 
 - `GET /api/health`: comprueba que el proceso responde; no verifica la base de datos.
-- `GET /api/health/ready`: devuelve 200 si PostgreSQL responde y la migración 005 y las tablas están accesibles; 503 si faltan configuración, migración o conexión. No expone detalles de conexión.
+- `GET /api/health/ready`: devuelve 200 si PostgreSQL responde y la migración 007 y las tablas están accesibles; 503 si faltan configuración, migración o conexión. No expone detalles de conexión.
 - `POST /chat`: recibe `message` y opcionalmente `conversationId`; devuelve `response` y `conversationId`. Sin ID inicia una conversación; con ID agrega un intercambio. Un ID desconocido devuelve 404.
 - `GET /api/conversations/{id}`: devuelve mensajes ordenados o 404.
 - Mensajes vacíos, de más de 4000 caracteres o un GUID vacío se rechazan con 400.
 
-Chat e historial solo se registran en Development y requieren Authorization: Bearer con rol Operator o Administrator. Antes de arrancar la API, configurar la identidad siguiendo security.md. Usar datos ficticios y acceso local: faltan asignación de conversaciones y controles de retención. El identificador por sí solo no constituye autorización. No se implementa todavía idempotencia para reintentos: corresponde al próximo incremento de webhooks.
+Chat e historial solo se registran en Development y requieren Authorization: Bearer con rol Operator o Administrator. Antes de arrancar la API, configurar la identidad siguiendo security.md. Usar datos ficticios y acceso local: faltan proveedor de identidad real y controles de retención. El identificador por sí solo no constituye autorización. No se implementa todavía idempotencia para reintentos: corresponde al próximo incremento de webhooks.
 
 ## Pruebas
 
@@ -81,3 +83,31 @@ Para ejecutar la prueba de integración, crear una base dedicada, por ejemplo `c
 Persistencia implementada con consultas parametrizadas y transacciones siguiendo la [documentación de Npgsql](https://www.npgsql.org/doc/basic-usage.html).
 
 Siguientes incrementos: configurar proveedor real de identidad, WhatsApp con deduplicación de eventos, fuentes curadas y RAG, borradores y aprobación ciudadana, casos y plazos validados.
+
+Para validar las secciones de curación, revisión y outbox con datos sintéticos aislados, consultar [integración real aislada](estabilizacion-local.md). El ejecutor requiere compilación Release y limpia solo su esquema de pruebas; no activa envíos externos.
+
+## Abrir el entorno preparado con un solo comando
+
+En Windows, desde el explorador abre `Abrir-Comunibot.cmd` en la raíz del proyecto. Desde PowerShell también puedes usar:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File backend/scripts/Start-LocalPanel.ps1 -OpenBrowser
+```
+
+El iniciador comprueba la instancia existente de PostgreSQL en `.local/pgdata`, la API en 5105 y el panel en 5180. Inicia los componentes que falten, verifica también la disponibilidad de la API a través del proxy del panel y abre el navegador si se solicita. Los procesos nuevos se ejecutan en segundo plano. Un mutex evita arranques simultáneos y los puertos ocupados no se liberan matando procesos.
+
+Requiere el entorno previamente preparado: PostgreSQL 18 instalado, SDK en `.local/dotnet10`, backend compilado en Release, dependencias del frontend y contraseña PostgreSQL protegida con DPAPI por el mismo usuario de Windows. No instala dependencias ni crea cuentas. Conserva la cuenta local existente. Una API recién iniciada desactiva el envío y el procesamiento de WhatsApp; una API ya disponible se reutiliza sin cambiar su configuración. Reiniciar la API requiere un nuevo inicio de sesión.
+
+No aplica migraciones por defecto. Si necesitas aplicarlas, detén primero la API del proyecto y ejecuta el iniciador con `-ApplyMigrations`. No reutiliza ni elimina bases de pruebas. Los errores de arranque se consultan en `.local/panel-api.stderr.log`, `.local/panel-vite.stderr.log` y `.local/postgres.log`.
+
+## Catálogo comunitario
+
+La ampliación de preguntas necesita la migración explícita 017. Después de compilar y con la API detenida, Start-LocalPanel.ps1 -ApplyMigrations aplica las migraciones y arranca el panel. Las fuentes se importan mediante la API administrativa; no se aprueban en migraciones. Ver [comandos del catálogo](preguntas-comunitarias.md).
+
+El lanzador espera a que pg_isready confirme disponibilidad después de iniciar PostgreSQL o encontrarlo en recuperación. No elimina archivos ni reinicia una recuperación en curso. Si supera la espera, revisar el log y volver a abrir cuando termine.
+
+El incremento 018 añade el consentimiento de prueba al consumidor guiado. Aplicar migraciones explícitamente antes de iniciar una API nueva. Ver [consentimiento ciudadano](consentimiento-ciudadano.md); el panel normal conserva su condición de prueba de operador y no acepta por un ciudadano.
+
+## Despliegue alojado
+
+Para Railway/Vercel y el acceso de cuentas en Production, ver [despliegue](despliegue-railway-vercel.md). El arranque local conserva DevelopmentSigningKey. No definir Authentication__Accounts__Enabled en los scripts locales existentes ni mezclar claves de ambos modos. El repositorio remoto debe ser privado.

@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([switch]$NoRestore)
+param([switch]$NoRestore, [switch]$Sequential)
 
 $ErrorActionPreference = 'Stop'
 if ([string]::IsNullOrWhiteSpace($env:COMUNIBOT_TEST_DATABASE)) {
@@ -14,7 +14,9 @@ try {
         & dotnet restore backend/Comunibot.sln
         if ($LASTEXITCODE -ne 0) { throw 'Fallo la restauracion de dependencias.' }
     }
-    & dotnet test backend/Comunibot.sln --no-restore --configuration Release --logger 'trx;LogFileName=backend.trx' --results-directory $resultsDirectory
+    $testOptions = @()
+    if ($Sequential) { $testOptions = @('--', 'xUnit.MaxParallelThreads=1', 'xUnit.ParallelizeTestCollections=false') }
+    & dotnet test backend/Comunibot.sln --no-restore --configuration Release --logger 'trx;LogFileName=backend.trx' --results-directory $resultsDirectory @testOptions
     if ($LASTEXITCODE -ne 0) { throw 'Fallo la compilacion o las pruebas del backend.' }
 
     $reportPath = Join-Path $resultsDirectory 'backend.trx'

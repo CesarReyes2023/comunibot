@@ -27,6 +27,37 @@ Content-Type: application/json
 GET {{Comunibot.Api_HostAddress}}/api/conversations/{{conversationId}}
 Authorization: Bearer {{operatorToken}}
 
+### Registrar o habilitar operador (requiere token Administrator)
+PUT {{Comunibot.Api_HostAddress}}/api/operators/registration
+Authorization: Bearer {{operatorToken}}
+Content-Type: application/json
+
+{
+  "subject": "local-operator",
+  "issuer": "comunibot-local",
+  "enabled": true
+}
+
+### Consultar registro de operador (requiere token Administrator)
+POST {{Comunibot.Api_HostAddress}}/api/operators/lookup
+Authorization: Bearer {{operatorToken}}
+Content-Type: application/json
+
+{
+  "subject": "local-operator",
+  "issuer": "comunibot-local"
+}
+
+### Asignar conversacion (requiere token Administrator)
+PUT {{Comunibot.Api_HostAddress}}/api/conversations/{{conversationId}}/assignment
+Authorization: Bearer {{operatorToken}}
+Content-Type: application/json
+
+{
+  "subject": "identificador-del-operador",
+  "issuer": "comunibot-local"
+}
+
 ### Preparar acuse fijo para una entrada WhatsApp procesada (Development)
 @inboxId = 00000000-0000-0000-0000-000000000000
 POST {{Comunibot.Api_HostAddress}}/api/whatsapp/outbox/
@@ -42,8 +73,14 @@ Content-Type: application/json
 GET {{Comunibot.Api_HostAddress}}/api/whatsapp/outbox/{{outboxId}}
 Authorization: Bearer {{operatorToken}}
 
-### Aprobar acuse (no envia a Meta en este incremento)
+### Aprobar acuse (no envia automaticamente a Meta)
 POST {{Comunibot.Api_HostAddress}}/api/whatsapp/outbox/{{outboxId}}/approve
+Authorization: Bearer {{operatorToken}}
+
+### Despacho manual: solo Administrator, Development y SendingEnabled=true
+# Requiere acuse aprobado, configuracion de Meta y ventana de respuesta vigente.
+# Desactivado por defecto. accepted no significa delivered. No reintenta envios.
+POST {{Comunibot.Api_HostAddress}}/api/whatsapp/outbox/{{outboxId}}/dispatch
 Authorization: Bearer {{operatorToken}}
 
 ### Cancelacion definitiva

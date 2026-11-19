@@ -19,7 +19,26 @@ public static class WhatsAppOutboxEndpoints
             return entry is null ? Results.NotFound() : Results.Ok(entry);
         });
         group.MapPost("/{id:guid}/approve", (Guid id, ReviewWhatsAppOutbox service, CancellationToken ct) => Review(id, true, service, ct));
+        group.MapGet("/{id:guid}/delivery", async (Guid id, IWhatsAppDeliveryStore store, CancellationToken ct) =>
+        {
+            if (id == Guid.Empty) return Results.BadRequest();
+            var receipt = await store.GetAsync(id, ct);
+            return receipt is null ? Results.NotFound() : Results.Ok(receipt);
+        });
         group.MapPost("/{id:guid}/cancel", (Guid id, ReviewWhatsAppOutbox service, CancellationToken ct) => Review(id, false, service, ct));
+        group.MapPost("/{id:guid}/dispatch", async (Guid id, IHostEnvironment environment, DispatchWhatsAppOutbox service, CancellationToken ct) =>
+        {
+            if (id == Guid.Empty) return Results.BadRequest();
+            if (!environment.IsDevelopment()) return Results.NotFound();
+            var result = await service.ExecuteAsync(id, ct);
+            return result.Kind switch
+            {
+                DispatchResultKind.Completed => Results.Ok(result.Receipt),
+                DispatchResultKind.NotFound => Results.NotFound(),
+                DispatchResultKind.Disabled => Results.StatusCode(StatusCodes.Status503ServiceUnavailable),
+                _ => Results.Conflict()
+            };
+        }).RequireAuthorization(OperatorSecurity.AssignmentPolicy);
         return endpoints;
     }
 
